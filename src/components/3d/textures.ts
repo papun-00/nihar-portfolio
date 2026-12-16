@@ -519,11 +519,11 @@ export function createResumeSheetTexture(): THREE.CanvasTexture {
   ctx.font = "bold 18px monospace";
   ctx.fillText("SELECTED WORK", 48, 506);
   const items = [
-    "• Full Stack Web Application (Sample)",
-    "• Responsive Frontend Showcase (Sample)",
-    "• API & Cloud Service Pipeline (Sample)",
-    "• Featured Security Case Study [0802]",
-    "• Developer Tooling & Automation (Sample)",
+    "• Interactive 3D Developer Desk (Three.js + R3F)",
+    "• Claude AI Desk Companion (/api/chat)",
+    "• Monitor Terminal & Retro Arcade (Canvas 2D)",
+    "• Hardened Security & Padlock Vault [0802]",
+    "• Testing, CI/CD & Lighthouse 100",
   ];
   ctx.fillStyle = "#2b3242";
   items.forEach((it, idx) => {

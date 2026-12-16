@@ -52,7 +52,7 @@ function buildOfflineReply(query: string): string {
     q.includes("portfolio") ||
     q.includes("padlock")
   ) {
-    return `This interactive 3D night-desk workspace includes 5 customizable project placeholder slots in src/data/projects.ts (Full Stack Web Application, Responsive Frontend Showcase, API & Cloud Service Pipeline, a locked Featured Security Case Study slot, and Developer Tooling & Automation). Crack the 4-digit padlock using 0 + Nihar's B.Tech CGPA digits (0802) to unlock Card 04!`;
+    return `This portfolio (github.com/papun-00/nihar-portfolio) showcases 5 core modules built end to end: Interactive 3D Developer Desk (Three.js + R3F), Claude AI Desk Companion (/api/chat), Monitor Terminal & Retro Arcade (Canvas 2D), Hardened Security & Padlock Vault (crack 0802 to unlock Card 04!), and Testing, CI/CD & Lighthouse 100.`;
   }
   if (
     q.includes("skill") ||

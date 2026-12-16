@@ -181,8 +181,8 @@ function ProjectCard({
           {isLocked ? (
             <div className="mt-3 rounded-xl border border-dashed border-[#f5a54a]/50 bg-[var(--surface-card-inner)] p-4">
               <p className="text-sm text-[var(--text-muted)]">
-                Protected security case study slot. Enter the 4-digit PIN (hint hidden on the sticky
-                note &amp; terminal) to unlock this placeholder card.
+                Hardened Security &amp; Padlock Vault inside papun-00/nihar-portfolio. Enter the
+                4-digit PIN (hint hidden on the sticky note &amp; terminal) to unlock.
               </p>
             </div>
           ) : (
@@ -222,17 +222,26 @@ function ProjectCard({
             </button>
           ) : (
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3 py-2 font-mono text-[11px] font-semibold text-[var(--status-green)] transition-colors hover:border-emerald-500 hover:bg-emerald-500/20"
-                >
-                  <span>Live</span>
-                  <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-                </a>
-              )}
+              {project.liveUrl &&
+                (project.liveUrl.startsWith("#") ? (
+                  <a
+                    href={project.liveUrl}
+                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3 py-2 font-mono text-[11px] font-semibold text-[var(--status-green)] transition-colors hover:border-emerald-500 hover:bg-emerald-500/20"
+                  >
+                    <span>Live Preview</span>
+                    <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3 py-2 font-mono text-[11px] font-semibold text-[var(--status-green)] transition-colors hover:border-emerald-500 hover:bg-emerald-500/20"
+                  >
+                    <span>Live</span>
+                    <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                  </a>
+                ))}
               {project.href && (
                 <a
                   href={project.href}
@@ -295,14 +304,14 @@ export default function WorkSection({
         <div className="min-h-[38dvh] flex flex-col justify-end pb-12">
           <GlassCard className="pointer-events-auto reveal-blur max-w-2xl p-6 sm:p-8">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-amber-ink)]">
-              SELECTED WORK
+              SELECTED WORK · THIS REPOSITORY
             </p>
             <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
               Projects I built end to end.
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[var(--text-muted)]">
-              Sample case study slots ready to customize with live builds, from concept to
-              deployment.
+              Interactive systems &amp; architecture engineered inside this portfolio
+              (papun-00/nihar-portfolio).
             </p>
           </GlassCard>
         </div>

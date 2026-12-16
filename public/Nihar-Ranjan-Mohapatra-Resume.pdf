@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 4824 >>
+<< /Length 4873 >>
 stream
 0.02 0.03 0.06 rg
 0 704 612 88 re f
@@ -178,7 +178,7 @@ BT
 /F2 9.5 Tf
 0.76 0.44 0.08 rg
 1 0 0 1 48 401 Tm
-(SELECTED PROJECTS) Tj
+(FEATURED PORTFOLIO MODULES \(NIHAR-PORTFOLIO\)) Tj
 ET
 0.82 0.85 0.9 RG
 0.6 w
@@ -187,91 +187,91 @@ BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 382 Tm
-(Full Stack Web Application  |  Sample Project Placeholder) Tj
+(Interactive 3D Developer Desk  |  Next.js 16 + Three.js / R3F) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 369.5 Tm
-(Customizable project entry highlighting Next.js architecture, TypeScript API routes, and) Tj
+(Lazy-loaded WebGL night desk with dynamic time lighting, pull-cord toggle, clickable props,) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 357 Tm
-(responsive UI craft.) Tj
+(and Lite 2D mode.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 339.5 Tm
-(Responsive Frontend Showcase  |  Sample Project Placeholder) Tj
+(Claude AI Desk Companion  |  Anthropic Messages API + Rate Limiter) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 327 Tm
-(Customizable project entry focusing on design systems, accessibility, and Core Web Vitals) Tj
+(Pointer-following 3D robot assistant backed by validated /api/chat route and built-in offline) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 314.5 Tm
-(optimization.) Tj
+(profile fallback.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 297 Tm
-(API & Cloud Service Pipeline  |  Sample Project Placeholder) Tj
+(Monitor Terminal & Retro Arcade  |  TypeScript + Canvas 2D) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 284.5 Tm
-(Customizable project entry showcasing backend REST design, PostgreSQL data models, Docker, and) Tj
+(Interactive CLI easter egg shell and 32-diamond Code Block Runner platformer with achievement) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 272 Tm
-(CI/CD.) Tj
+(toasts.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 254.5 Tm
-(Featured Security Case Study  |  Sample Protected Slot) Tj
+(Hardened Security & Padlock Vault  |  CSP, HSTS & Input Validation) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 242 Tm
-(Customizable case study covering OWASP controls, CSP security headers, input validation, and) Tj
+(Strict HTTP security headers in next.config.ts, honeypot contact protection, and 0802 padlock) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 229.5 Tm
-(rate limiting.) Tj
+(challenge.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 212 Tm
-(Developer Tooling & Automation  |  Sample Project Placeholder) Tj
+(Automated Testing, CI/CD & Lighthouse 100  |  Vitest + Playwright) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 199.5 Tm
-(Customizable project entry highlighting CLI utilities, workflow automation, and automated) Tj
+(Unit, component, E2E browser tests, GitHub Actions CI, Dependabot, and 100/100/100/100) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 187 Tm
-(Vitest/Playwright testing.) Tj
+(Lighthouse scores.) Tj
 ET
 0.85 0.87 0.91 RG
 0.6 w
@@ -302,5 +302,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5272
+5321
 %%EOF
