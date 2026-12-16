@@ -4,7 +4,7 @@ import PadlockModal from "@/components/3d/PadlockModal";
 import { stepPadlockDigit, verifyPadlockCode } from "@/lib/padlock";
 
 describe("padlock helper logic", () => {
-  it("validates the Cyfen Labs 4-digit passcode and wraps dial digits", () => {
+  it("validates the workspace 4-digit passcode and wraps dial digits", () => {
     expect(verifyPadlockCode("0802")).toBe(true);
     expect(verifyPadlockCode([0, 8, 0, 2])).toBe(true);
     expect(verifyPadlockCode("1234")).toBe(false);
@@ -24,7 +24,7 @@ describe("PadlockModal component", () => {
     vi.useRealTimers();
   });
 
-  it("rejects wrong PIN with alert and unlocks Cyfen Labs on 0802", () => {
+  it("rejects wrong PIN with alert and unlocks protected case study on 0802", () => {
     const onUnlocked = vi.fn();
     const onClose = vi.fn();
 

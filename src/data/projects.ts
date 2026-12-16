@@ -21,136 +21,115 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "nexovate-media",
-    monoLabel: "01 · BRANDING STUDIO · WEB",
-    title: "Nexovate Media",
+    id: "sample-project-01",
+    monoLabel: "01 · SAMPLE · FULL STACK WEB",
+    title: "Full Stack Web Application",
     description:
-      "Modular, CSP-hardened branding and digital marketing studio website built with zero-build-step ES6 modules, 14 horizontal-scroll panels, an interactive ROI estimator (INR/USD), native dialogs, and EN/HI/OR i18n.",
-    summary:
-      "Live interactive branding studio featuring 14 scroll panels, multilingual EN/HI/OR UI, and Trusted Types CSP.",
+      "Sample placeholder project slot — replace with your own full stack web build, problem statement, key architecture decisions, and live deployment links in src/data/projects.ts.",
+    summary: "Sample placeholder · Ready to customize in src/data/projects.ts",
     highlights: [
-      "14 interactive horizontal-scroll desktop panels with responsive vertical mobile layout",
-      "Real-time campaign analytics switcher (7D/30D/90D/YTD) and INR/USD ROI estimator",
-      "Defense-in-depth client security with strict CSP, Trusted Types, honeypot, and zero innerHTML sinks",
+      "Add your primary application architecture and core user workflow highlights here",
+      "Replace tech tags, summary copy, and deployment stages when publishing your project",
+      "Supports optional Live Demo (liveUrl) and Source Repository (href) action pills",
     ],
-    tags: ["HTML5", "CSS3", "ES6 Modules", "Canvas 2D", "i18n (EN/HI/OR)", "CSP"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
     accent: "blue",
     stages: {
-      idea: "Deliver a zero-bundler, instant-loading digital agency showcase for Bhubaneswar's Nexovate Media",
-      design:
-        "14-panel horizontal editorial system with custom CSS tokens and multilingual typography",
-      build:
-        "Modular ES6 scripts, Canvas hero network, ROI calculator, and native accessible <dialog> modals",
-      deploy: "Hardened CSP/Trusted Types policies and live production hosting on GitHub Pages",
+      idea: "Outline the core problem statement and target user journey for this build",
+      design: "Define visual system tokens, layout structure, and responsive accessibility",
+      build: "Implement frontend views, validated API handlers, and automated unit checks",
+      deploy: "Configure production environment variables, security headers, and CI/CD",
     },
     linkLabel: "Case Study",
-    liveUrl: "https://papun-00.github.io/Nexovate-Media/",
-    href: "https://github.com/papun-00/Nexovate-Media",
   },
   {
-    id: "alashore-marine-exports",
-    monoLabel: "02 · RUST · FULL STACK WEB",
-    title: "Alashore Marine Exports",
+    id: "sample-project-02",
+    monoLabel: "02 · SAMPLE · UI & DESIGN SYSTEM",
+    title: "Responsive Frontend Showcase",
     description:
-      "Full-stack Rust web application for an Indian frozen seafood exporter, uniting a Dioxus 0.6 WebAssembly SPA styled with Tailwind CSS & IBM Carbon tokens and an OWASP-hardened Axum 0.7 REST API.",
-    summary:
-      "Three-crate Rust workspace (Dioxus 0.6 WASM + Axum 0.7 API + shared contracts) with 43 passing tests.",
+      "Sample placeholder project slot — showcase a user interface project, component library, interactive data experience, or responsive marketing site you want highlighted.",
+    summary: "Sample placeholder · Frontend architecture & UI showcase",
     highlights: [
-      "Config-driven product catalog with HS codes, export certifications, stats, and buyer inquiry workflows",
-      "Shared Rust types crate enforcing compile-time API contract safety across frontend and backend",
-      "OWASP security middleware (CSP, X-Frame-Options, CORS allowlist, input sanitization) & 43 workspace tests",
+      "Highlight layout craft, motion polish, and Core Web Vitals optimization details",
+      "Document reusable component primitives, semantic landmarks, and keyboard flows",
+      "Customize this slot in src/data/projects.ts with screenshots or live links",
     ],
-    tags: ["Rust", "Dioxus 0.6 (WASM)", "Axum 0.7", "Tailwind CSS", "IBM Carbon", "OWASP"],
+    tags: ["React", "TypeScript", "CSS3", "Accessibility"],
     accent: "amber",
     stages: {
-      idea: "Engineer an end-to-end, memory-safe B2B seafood export portal and inquiry backend in Rust",
-      design:
-        "IBM Carbon monochrome/blue visual language with clean export specs and certification badges",
-      build:
-        "Dioxus 0.6 WASM frontend, Axum 0.7 handlers/middleware, and shared payload validation crate",
-      deploy:
-        "43 Cargo workspace integration tests, clippy verification, and public GitHub repository",
+      idea: "Identify user friction points and structure clear editorial visual hierarchy",
+      design: "Create reusable design tokens, dark/light surfaces, and mobile breakpoints",
+      build: "Build modular UI components tested across desktop and mobile viewports",
+      deploy: "Ship static assets with fast caching and Lighthouse verification",
     },
     linkLabel: "Case Study",
-    href: "https://github.com/papun-00/alashore-marine-exports",
   },
   {
-    id: "nexora-workflow-platform",
-    monoLabel: "03 · SAAS · FULL STACK",
-    title: "Nexora Workflow Platform",
+    id: "sample-project-03",
+    monoLabel: "03 · SAMPLE · BACKEND & CLOUD",
+    title: "API & Cloud Service Pipeline",
     description:
-      "Multi-tenant SaaS workflow and productivity platform built in a pnpm monorepo with Next.js 15, NestJS 11, PostgreSQL RLS, Prisma, Socket.IO, and BullMQ automation rules.",
-    summary:
-      "Real-time collaborative Kanban boards, Trigger-Condition-Action automation, and Argon2id + rotating JWT security.",
+      "Sample placeholder project slot — document a backend API service, database modeling workflow, containerized Docker stack, or automated deployment pipeline.",
+    summary: "Sample placeholder · Backend services & containerized deployment",
     highlights: [
-      "Five-stage collaborative Kanban board synchronized live across workspaces via Socket.IO",
-      "BullMQ Trigger → Condition → Action rule engine paired with PostgreSQL Row-Level Security (RLS)",
-      "Argon2id authentication, JWT token-family rotation, Recharts velocity telemetry, and 51/51 E2E checks",
+      "Summarize API contracts, relational schema design, and request validation boundaries",
+      "Detail container setup, automated testing pipelines, and observability metrics",
+      "Attach your repository URL once ready to share publicly",
     ],
-    tags: ["Next.js 15", "NestJS 11", "TypeScript", "PostgreSQL", "Prisma", "BullMQ"],
+    tags: ["Node.js", "PostgreSQL", "Docker", "GitHub Actions"],
     accent: "blue",
     stages: {
-      idea: "Replace fragmented team trackers and spreadsheets with one unified, multi-tenant workflow hub",
-      design:
-        "Command palette navigation (Ctrl+K), sprint roadmap views, telemetry curves, and theme persistence",
-      build:
-        "pnpm monorepo uniting Next.js App Router web UI, NestJS API, Prisma ORM, and Redis queues",
-      deploy:
-        "Docker Compose stack, PostgreSQL migrations & seeding, and GitHub Actions CI + E2E test suite",
+      idea: "Define data boundaries, authentication model, and API throughput goals",
+      design: "Model clean service contracts, rate limits, and error recovery strategies",
+      build: "Implement backend handlers, containerized local parity, and integration tests",
+      deploy: "Automate builds, checks, and cloud hosting pipelines via CI",
     },
     linkLabel: "Case Study",
-    href: "https://github.com/papun-00/nexora-workflow-platform",
   },
   {
-    id: "cyfen-labs",
-    monoLabel: "04 · SECURITY · INTERNSHIP",
-    title: "Cyfen Labs",
+    id: "locked-vault-project",
+    monoLabel: "04 · LOCKED · SECURITY SHOWCASE",
+    title: "Featured Security Case Study",
     description:
-      "Security engineering work as Trainee System Engineer Intern at Cyfen Labs Private Limited, focused on defensive web tooling, secure system architecture, and hardened full stack applications.",
-    summary:
-      "Security engineering internship & defensive web tooling initiative focused on safe defaults and resilient systems.",
+      "Protected sample case study slot — unlocked via the desk padlock puzzle (0802). Replace with a cybersecurity write-up, internship highlight, or systems engineering project.",
+    summary: "Protected case study slot · Update in src/data/projects.ts",
     highlights: [
-      "Applied OWASP security controls, clean trust boundaries, and input validation across web builds",
-      "Explored web application hardening, containerized workflows, and automated security telemetry",
-      "Built practical security prototypes combining full stack engineering with defensive diagnostics",
+      "Demonstrate security controls, input sanitization, CSP, or defensive diagnostics",
+      "Highlight practical systems work, container isolation, or vulnerability remediation",
+      "Customize title, highlights, and links cleanly in src/data/projects.ts",
     ],
-    tags: ["Cybersecurity", "Docker", "AWS", "Node.js", "OWASP"],
+    tags: ["Cybersecurity", "OWASP", "Docker", "AWS", "Node.js"],
     accent: "blue",
     locked: true,
     stages: {
-      idea: "Bridge full stack engineering with practical defensive security workflows at Cyfen Labs",
-      design:
-        "Technical architecture grounded in least privilege, safe defaults, and precision telemetry",
-      build: "Modular security tooling experiments, containerized services, and hardened templates",
-      deploy: "Continuous verification across infrastructure, testing, and security audits",
+      idea: "Pair full stack engineering fundamentals with defense-in-depth practices",
+      design: "Establish least-privilege boundaries and safe configuration defaults",
+      build: "Implement security headers, rate limiting, and verifiable automated checks",
+      deploy: "Audit production posture and monitor runtime telemetry",
     },
     linkLabel: "Case Study",
   },
   {
-    id: "nr-cyber-portfolio",
-    monoLabel: "05 · SECURITY LAB · WEB",
-    title: "NR Cyber Defense Portfolio",
+    id: "sample-project-05",
+    monoLabel: "05 · SAMPLE · TOOLS & AUTOMATION",
+    title: "Developer Tooling & Automation",
     description:
-      "Interactive cybersecurity defense station featuring a real-time WAF & SQLi/XSS injection sandbox, HTTP security header & TLS auditor, port recon scanner, WebCrypto SHA-256 hasher, and entropy lab.",
-    summary:
-      "Client-side security testing suite with WAF sandbox, header auditor, packet sniffer, and CLI built in React 19.",
+      "Sample placeholder project slot — feature a CLI utility, AI-assisted workflow, interactive sandbox, or open-source helper tool once ready for your portfolio.",
+    summary: "Sample placeholder · Interactive tooling & automation",
     highlights: [
-      "Live WAF & injection vector defense sandbox detecting SQLi, XSS, RCE, and path traversal payloads",
-      "WebCrypto SHA-256 cryptographic hasher and Shannon password entropy calculator",
-      "Simulated packet sniffer, port recon scanner, and dual light/obsidian cyber theme system",
+      "Describe the developer workflow solved and measurable ergonomics or speed gains",
+      "Include testable core logic, crisp CLI/UI documentation, and example usage",
+      "Update or swap in additional projects directly inside src/data/projects.ts",
     ],
-    tags: ["React 19", "Vite 8", "Tailwind CSS v4", "WebCrypto API", "Framer Motion", "AppSec"],
+    tags: ["TypeScript", "Next.js", "Testing", "Automation"],
     accent: "amber",
     stages: {
-      idea: "Turn passive security skills into an interactive browser-based defense & diagnostics playground",
-      design:
-        "Dual high-contrast light and obsidian cyber color systems with interactive terminal widgets",
-      build:
-        "React 19 + React Router v7 modules with WebCrypto API, Web Audio synthesizer, and Motion animations",
-      deploy: "Production Vite bundle and public source repository on GitHub",
+      idea: "Spot repetitive manual workflow steps and design a clean developer tool",
+      design: "Keep configuration minimal with clear defaults and helpful validation messages",
+      build: "Write modular typed utilities with strict unit and E2E verification",
+      deploy: "Publish documentation, sample usage, and automated CI quality gates",
     },
     linkLabel: "Case Study",
-    href: "https://github.com/papun-00/nr-portfolio",
   },
 ];
 

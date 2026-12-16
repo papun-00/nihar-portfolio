@@ -26,19 +26,19 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   },
   {
     id: "projects",
-    marker: "Web & SaaS",
-    title: "Production builds: Nexovate Media, Alashore Marine Exports & Nexora",
+    marker: "Full Stack",
+    title: "Building full stack web applications end to end",
     subtitle: "Concept to Deployment",
     detail:
-      "Shipped the live Nexovate Media branding studio on GitHub Pages, engineered Alashore Marine Exports in Rust (Dioxus + Axum), and built the multi-tenant Nexora SaaS platform.",
+      "Practicing responsive UI systems, backend API design, automated testing, and containerized deployments across Next.js and Node.js.",
   },
   {
-    id: "cyfen",
-    marker: "Internship & Craft",
-    title: "Trainee System Engineer Intern at Cyfen Labs Private Limited",
+    id: "craft",
+    marker: "Security & Craft",
+    title: "Hardening web systems & crafting the 3D desk portfolio",
     subtitle: "Security & Spatial Web",
     detail:
-      "Gained hands-on security engineering experience at Cyfen Labs while building the NR Cyber Defense Portfolio and this interactive 3D night-desk workspace.",
+      "Focusing on OWASP security headers, rate limiting, accessible interfaces, and interactive 3D web experiences powered by React Three Fiber.",
   },
   {
     id: "next",

@@ -99,11 +99,15 @@ test.describe("Portfolio E2E suite", () => {
     await expect(chatDialog).toBeVisible();
 
     await chatDialog.getByRole("button", { name: "What projects has Nihar built?" }).click();
-    await expect(chatDialog.getByText(/Nexovate Media/i)).toBeVisible({ timeout: 10_000 });
+    await expect(chatDialog.getByText(/Full Stack Web Application/i)).toBeVisible({
+      timeout: 10_000,
+    });
     await chatDialog.getByRole("button", { name: "Close chat box" }).click();
 
     await page.getByRole("button", { name: /Unlock Case Study/i }).click();
-    const padlock = page.getByRole("dialog", { name: "Cyfen Labs 4-digit padlock puzzle" });
+    const padlock = page.getByRole("dialog", {
+      name: "Protected case study 4-digit padlock puzzle",
+    });
     await padlock.getByRole("textbox", { name: "Digit 2" }).fill("8");
     await padlock.getByRole("textbox", { name: "Digit 4" }).fill("2");
     await padlock.getByRole("button", { name: "Unlock" }).click();

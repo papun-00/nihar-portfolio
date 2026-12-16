@@ -7,7 +7,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 
 interface WorkSectionProps {
   reducedMotion: boolean;
-  cyfenUnlocked: boolean;
+  vaultUnlocked: boolean;
   onOpenPadlock: () => void;
 }
 
@@ -181,8 +181,8 @@ function ProjectCard({
           {isLocked ? (
             <div className="mt-3 rounded-xl border border-dashed border-[#f5a54a]/50 bg-[var(--surface-card-inner)] p-4">
               <p className="text-sm text-[var(--text-muted)]">
-                Classified Cyfen Labs security build. Enter the 4-digit PIN (hint hidden on the
-                sticky note &amp; terminal) to unlock this case study.
+                Protected security case study slot. Enter the 4-digit PIN (hint hidden on the sticky
+                note &amp; terminal) to unlock this placeholder card.
               </p>
             </div>
           ) : (
@@ -262,7 +262,7 @@ function ProjectCard({
 
 export default function WorkSection({
   reducedMotion,
-  cyfenUnlocked,
+  vaultUnlocked,
   onOpenPadlock,
 }: WorkSectionProps) {
   const [selected, setSelected] = useState<ProjectItem | null>(null);
@@ -301,7 +301,8 @@ export default function WorkSection({
               Projects I built end to end.
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[var(--text-muted)]">
-              Real websites and ideas, from concept to deployment.
+              Sample case study slots ready to customize with live builds, from concept to
+              deployment.
             </p>
           </GlassCard>
         </div>
@@ -317,7 +318,7 @@ export default function WorkSection({
               project={project}
               className={`reveal-blur ${colSpans[idx] ?? "lg:col-span-6"}`}
               reducedMotion={reducedMotion}
-              isLocked={Boolean(project.locked && !cyfenUnlocked)}
+              isLocked={Boolean(project.locked && !vaultUnlocked)}
               onSelect={setSelected}
               onOpenPadlock={onOpenPadlock}
             />

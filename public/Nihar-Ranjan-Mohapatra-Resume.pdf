@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 4857 >>
+<< /Length 4824 >>
 stream
 0.02 0.03 0.06 rg
 0 704 612 88 re f
@@ -136,7 +136,7 @@ BT
 /F1 9.5 Tf
 0.22 0.25 0.33 rg
 1 0 0 1 148 475 Tm
-(Full Stack Development, TypeScript, React, Next.js, NestJS, Rust \(Dioxus / Axum\)) Tj
+(Full Stack Development, TypeScript, React, Next.js, Node.js, Tailwind CSS) Tj
 ET
 BT
 /F2 9.5 Tf
@@ -148,7 +148,7 @@ BT
 /F1 9.5 Tf
 0.22 0.25 0.33 rg
 1 0 0 1 148 460.5 Tm
-(Git, GitHub, Docker, PostgreSQL, Prisma, Redis, AWS, Cloud Infrastructure) Tj
+(Git, GitHub, Docker, PostgreSQL, REST APIs, AWS, Cloud Infrastructure) Tj
 ET
 BT
 /F2 9.5 Tf
@@ -187,91 +187,91 @@ BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 382 Tm
-(Nexovate Media  |  Branding Studio Web \(Live on GitHub Pages\)) Tj
+(Full Stack Web Application  |  Sample Project Placeholder) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 369.5 Tm
-(Modular, CSP and Trusted Types hardened studio web app with 14 panels, ROI estimator, and) Tj
+(Customizable project entry highlighting Next.js architecture, TypeScript API routes, and) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 357 Tm
-(EN/HI/OR i18n.) Tj
+(responsive UI craft.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 339.5 Tm
-(Alashore Marine Exports  |  Rust Dioxus 0.6 WASM + Axum 0.7 API) Tj
+(Responsive Frontend Showcase  |  Sample Project Placeholder) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 327 Tm
-(Three-crate full-stack Rust web application with IBM Carbon styling, OWASP middleware, and 43) Tj
+(Customizable project entry focusing on design systems, accessibility, and Core Web Vitals) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 314.5 Tm
-(tests.) Tj
+(optimization.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 297 Tm
-(Nexora Workflow Platform  |  Full Stack SaaS \(Next.js 15 + NestJS 11\)) Tj
+(API & Cloud Service Pipeline  |  Sample Project Placeholder) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 284.5 Tm
-(Multi-tenant workflow hub with PostgreSQL RLS, Prisma, Socket.IO, BullMQ rules, and Argon2id) Tj
+(Customizable project entry showcasing backend REST design, PostgreSQL data models, Docker, and) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 272 Tm
-(auth.) Tj
+(CI/CD.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 254.5 Tm
-(Cyfen Labs Private Limited  |  Trainee System Engineer Intern) Tj
+(Featured Security Case Study  |  Sample Protected Slot) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 242 Tm
-(Applied OWASP security controls, defensive web tooling, and hardened containerized application) Tj
+(Customizable case study covering OWASP controls, CSP security headers, input validation, and) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 229.5 Tm
-(architectures.) Tj
+(rate limiting.) Tj
 ET
 BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 212 Tm
-(NR Cyber Defense Portfolio  |  Interactive AppSec Suite \(React 19\)) Tj
+(Developer Tooling & Automation  |  Sample Project Placeholder) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 199.5 Tm
-(Browser security lab featuring WAF injection sandbox, header/TLS auditor, WebCrypto SHA-256,) Tj
+(Customizable project entry highlighting CLI utilities, workflow automation, and automated) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 187 Tm
-(and entropy lab.) Tj
+(Vitest/Playwright testing.) Tj
 ET
 0.85 0.87 0.91 RG
 0.6 w
@@ -302,5 +302,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5305
+5272
 %%EOF
