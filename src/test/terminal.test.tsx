@@ -5,30 +5,30 @@ import { evaluateTerminalCommand } from "@/lib/terminal";
 
 describe("evaluateTerminalCommand", () => {
   it("evaluates built-in shell commands and sudo passcode hint", () => {
-    const helpRes = evaluateTerminalCommand("help", { cyfenUnlocked: false });
+    const helpRes = evaluateTerminalCommand("help", { vaultUnlocked: false });
     expect(helpRes.action).toBe("output");
     if (helpRes.action === "output") {
       expect(helpRes.entries[1]?.text).toContain("Available commands:");
     }
 
-    const sudoRes = evaluateTerminalCommand("sudo rm -rf /", { cyfenUnlocked: false });
+    const sudoRes = evaluateTerminalCommand("sudo rm -rf /", { vaultUnlocked: false });
     expect(sudoRes.action).toBe("output");
     if (sudoRes.action === "output") {
       expect(sudoRes.entries[1]?.text).toContain("0802");
     }
 
-    const lockedProj = evaluateTerminalCommand("projects", { cyfenUnlocked: false });
+    const lockedProj = evaluateTerminalCommand("projects", { vaultUnlocked: false });
     if (lockedProj.action === "output") {
       expect(lockedProj.entries.some((e) => e.text.includes("[LOCKED"))).toBe(true);
     }
 
-    const unlockedProj = evaluateTerminalCommand("projects", { cyfenUnlocked: true });
+    const unlockedProj = evaluateTerminalCommand("projects", { vaultUnlocked: true });
     if (unlockedProj.action === "output") {
       expect(unlockedProj.entries.some((e) => e.text.includes("[LOCKED"))).toBe(false);
     }
 
-    expect(evaluateTerminalCommand("clear", { cyfenUnlocked: false }).action).toBe("clear");
-    const unknown = evaluateTerminalCommand("whoami", { cyfenUnlocked: false });
+    expect(evaluateTerminalCommand("clear", { vaultUnlocked: false }).action).toBe("clear");
+    const unknown = evaluateTerminalCommand("whoami", { vaultUnlocked: false });
     if (unknown.action === "output") {
       expect(unknown.entries[1]?.text).toContain("command not found: whoami");
     }
@@ -42,7 +42,7 @@ describe("MonitorTerminal component", () => {
       <MonitorTerminal
         open={true}
         onClose={vi.fn()}
-        cyfenUnlocked={false}
+        vaultUnlocked={false}
         onCommandRun={onCommandRun}
         reducedMotion={true}
       />

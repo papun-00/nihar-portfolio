@@ -42,7 +42,7 @@ describe("rateLimit and API routes", () => {
     expect(okRes.status).toBe(200);
     const json = (await okRes.json()) as { reply: string; source: string };
     expect(json.source).toBe("local-profile");
-    expect(json.reply).toContain("Nexovate Media");
+    expect(json.reply).toContain("Full Stack Web Application");
   });
 
   it("validates contact payloads, handles honeypot, and rate limits bursts", async () => {
