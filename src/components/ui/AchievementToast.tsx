@@ -12,28 +12,44 @@ export interface AchievementToastItem {
 /**
  * Floating toast stack announcing newly unlocked achievements.
  */
-export function AchievementToastList({ toasts }: { toasts: AchievementToastItem[] }) {
+export function AchievementToastList({
+  toasts,
+  onDismiss,
+}: {
+  toasts: AchievementToastItem[];
+  onDismiss?: (uid: number) => void;
+}) {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-20 left-4 z-[85] flex max-w-xs flex-col gap-2.5 sm:bottom-6 sm:left-6"
+      className="pointer-events-none fixed bottom-3 left-3 right-20 z-[95] flex max-w-xs flex-col gap-2 sm:right-auto sm:bottom-6 sm:left-6"
     >
       {toasts.map((toast) => (
         <div
           key={toast.uid}
           role="status"
-          className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#f5a54a]/50 bg-[#080d1b]/94 px-4 py-3 text-[#eef0f5] shadow-[0_14px_45px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+          className="pointer-events-auto flex items-start gap-2.5 rounded-2xl border border-[#f5a54a]/50 bg-[#080d1b]/94 px-3 py-2.5 text-[#eef0f5] shadow-[0_14px_45px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:gap-3 sm:px-4 sm:py-3"
         >
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#f5a54a]/20 text-[#f5a54a]">
-            <Trophy size={18} weight="fill" aria-hidden="true" />
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#f5a54a]/20 text-[#f5a54a] sm:h-8 sm:w-8">
+            <Trophy size={16} weight="fill" aria-hidden="true" />
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f5a54a]">
               Achievement Unlocked
             </p>
-            <p className="text-sm font-bold text-[#eef0f5]">{toast.achievement.title}</p>
-            <p className="text-xs text-[#9aa5ba]">{toast.achievement.description}</p>
+            <p className="text-xs sm:text-sm font-bold text-[#eef0f5]">{toast.achievement.title}</p>
+            <p className="text-[11px] sm:text-xs text-[#9aa5ba]">{toast.achievement.description}</p>
           </div>
+          {onDismiss && (
+            <button
+              type="button"
+              onClick={() => onDismiss(toast.uid)}
+              aria-label="Dismiss achievement notification"
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#9aa5ba] transition-colors hover:bg-white/10 hover:text-[#eef0f5]"
+            >
+              <X size={13} aria-hidden="true" />
+            </button>
+          )}
         </div>
       ))}
     </div>

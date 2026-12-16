@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PaperPlaneTilt, Robot, X } from "@phosphor-icons/react";
 import { SITE_META } from "@/data/profile";
+import { buildPortfolioReply } from "@/lib/assistant";
 
 interface ChatMessage {
   id: number;
@@ -49,12 +50,17 @@ export default function RobotCompanion({
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Smooth damped pointer following on desktop fine-pointer devices when chat is closed
+  // Smooth damped pointer following only on md+ desktop fine-pointer devices when chat is closed
   useEffect(() => {
     const el = botRef.current;
     if (!el || reducedMotion || chatOpen) return;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (!fine) return;
+
+    const mdQuery = window.matchMedia("(min-width: 768px)");
+    const fineQuery = window.matchMedia("(pointer: fine)");
+    if (!mdQuery.matches || !fineQuery.matches) {
+      el.style.transform = "";
+      return;
+    }
 
     let targetX = window.innerWidth - 96;
     let targetY = window.innerHeight - 110;
@@ -96,15 +102,25 @@ export default function RobotCompanion({
       }
     };
 
+    const onViewportChange = () => {
+      if (!mdQuery.matches) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        el.style.transform = "";
+      }
+    };
+
     el.addEventListener("pointerenter", onEnter);
     el.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointermove", onMove, { passive: true });
+    mdQuery.addEventListener("change", onViewportChange);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       el.removeEventListener("pointerenter", onEnter);
       el.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("pointermove", onMove);
+      mdQuery.removeEventListener("change", onViewportChange);
       cancelAnimationFrame(rafId);
       el.style.transform = "";
     };
@@ -141,14 +157,40 @@ export default function RobotCompanion({
     setQuery("");
     setLoading(true);
 
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: ++uidRef.current,
+          role: "assistant",
+          content: buildPortfolioReply(trimmed),
+        },
+      ]);
+      setLoading(false);
+      return;
+    }
+
     try {
-      const res = await fetch("/api/chat", {
+      const apiPath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/chat`;
+      const res = await fetch(apiPath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
         }),
       });
+      const isJson = res.headers.get("content-type")?.includes("application/json");
+      if (!isJson && !res.ok) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: ++uidRef.current,
+            role: "assistant",
+            content: buildPortfolioReply(trimmed),
+          },
+        ]);
+        return;
+      }
       const data = (await res.json()) as { reply?: string; error?: string };
       setMessages((prev) => [
         ...prev,
@@ -164,7 +206,7 @@ export default function RobotCompanion({
         {
           id: ++uidRef.current,
           role: "assistant",
-          content: `Connection hiccup — you can email Nihar directly at ${SITE_META.email}!`,
+          content: buildPortfolioReply(trimmed),
         },
       ]);
     } finally {

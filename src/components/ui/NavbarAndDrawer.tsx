@@ -371,6 +371,16 @@ export default function NavbarAndDrawer({
               >
                 Qubit Sphere
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onCloseMenu();
+                  onOpenAchievements();
+                }}
+                className="rounded-full border border-[#f5a54a]/40 bg-[#f5a54a]/10 px-3 py-1.5 font-mono text-xs text-[#f5a54a] hover:bg-[#f5a54a]/20"
+              >
+                Achievements ({unlockedCount}/{ACHIEVEMENTS.length})
+              </button>
             </div>
           </div>
         </div>

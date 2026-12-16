@@ -18,9 +18,13 @@ import {
 
 const STORAGE_KEY = "nihar_portfolio_achievements_v1";
 
+interface UnlockOptions {
+  silent?: boolean;
+}
+
 interface AchievementsContextValue {
   unlockedIds: string[];
-  unlock: (id: string) => void;
+  unlock: (id: string, options?: UnlockOptions) => void;
   resetAchievements: () => void;
   panelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
@@ -43,7 +47,7 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
   const unlockedRef = useRef<Set<string>>(new Set());
   const toastUidRef = useRef(0);
 
-  const unlock = useCallback((id: string) => {
+  const unlock = useCallback((id: string, options?: UnlockOptions) => {
     if (unlockedRef.current.has(id)) return;
     const def = ACHIEVEMENTS.find((a) => a.id === id);
     if (!def) return;
@@ -58,11 +62,17 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
       // Ignore private-mode quota failures
     }
 
+    if (options?.silent) return;
+
     const uid = ++toastUidRef.current;
     setToasts((prev) => [...prev.slice(-2), { uid, achievement: def }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.uid !== uid));
     }, 3800);
+  }, []);
+
+  const dismissToast = useCallback((uid: number) => {
+    setToasts((prev) => prev.filter((t) => t.uid !== uid));
   }, []);
 
   const resetAchievements = useCallback(() => {
@@ -93,7 +103,8 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
       } catch {
         // Ignore malformed localStorage
       }
-      unlock("first_visit");
+      const isNarrowMobile = typeof window !== "undefined" && window.innerWidth < 640;
+      unlock("first_visit", { silent: isNarrowMobile });
     }, 900);
 
     return () => clearTimeout(t);
@@ -113,7 +124,7 @@ export function AchievementsProvider({ children }: { children: React.ReactNode }
   return (
     <AchievementsContext.Provider value={value}>
       {children}
-      <AchievementToastList toasts={toasts} />
+      <AchievementToastList toasts={toasts} onDismiss={dismissToast} />
       <AchievementsModal
         open={panelOpen}
         unlockedIds={unlockedIds}
