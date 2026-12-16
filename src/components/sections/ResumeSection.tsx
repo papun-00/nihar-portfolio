@@ -6,6 +6,8 @@ import { PROJECTS } from "@/data/projects";
 import { EDUCATION_SUMMARY, SKILL_GROUPS } from "@/data/skills";
 
 export default function ResumeSection() {
+  const resumeHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${SITE_META.resumePath}`;
+
   return (
     <section id="resume" className="relative z-10 scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -29,7 +31,7 @@ export default function ResumeSection() {
                 Page 1 / 1
               </span>
               <a
-                href={SITE_META.resumePath}
+                href={resumeHref}
                 download="Nihar-Ranjan-Mohapatra-Resume.pdf"
                 className="inline-flex items-center gap-2 rounded-full bg-[#f5a54a] px-4 py-2 text-xs font-semibold text-[#05070f] shadow-[0_0_24px_rgba(245,165,74,0.35)] transition-colors hover:bg-[#ffba69] active:scale-[0.98]"
               >
