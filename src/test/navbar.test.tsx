@@ -63,6 +63,9 @@ describe("NavbarAndDrawer", () => {
     fireEvent.click(screen.getByRole("button", { name: /02\s*Work/i }));
     expect(onNavigate).toHaveBeenCalledWith("work");
     expect(onCloseMenu).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: /Achievements \(1\/8\)/i }));
+    expect(onCloseMenu).toHaveBeenCalledTimes(2);
   });
 
   it("toggles lights and guided tour controls", () => {
