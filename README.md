@@ -2,18 +2,33 @@
 
 > **Code. Secure. Build. Repeat.** — An interactive 3D night-desk developer workspace built with Next.js 16, React Three Fiber, GSAP, Tailwind CSS, and an AI desk companion powered by Anthropic Claude.
 
-## Live Demo
-
-- **Production URL:** [`https://nihar-portfolio.vercel.app`](https://nihar-portfolio.vercel.app) _(placeholder — replace with your assigned Vercel or custom domain URL after connecting the repo)_
-- **Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
+- **GitHub Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
+- **Live Deployment:** Pending your Vercel connection (follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` are already claimed by unrelated owners).
+- **Walkthrough Demo Video (LinkedIn-ready):** [docs/media/nihar-portfolio-demo.webm](docs/media/nihar-portfolio-demo.webm)
 
 ---
 
-## Preview & Screenshots
+## Screenshots & Media
 
-| Desktop 3D Night Desk                                    | Interactive Props & Terminal                                 | Mobile & Lite 2D Experience                             |
-| -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------- |
-| _Screenshot / GIF placeholder (`docs/hero-3d-desk.gif`)_ | _Screenshot / GIF placeholder (`docs/terminal-padlock.png`)_ | _Screenshot / GIF placeholder (`docs/mobile-view.png`)_ |
+| 3D Night Desk Hero                                    | Real Projects & Padlock                                  | Terminal Easter Egg                                                   |
+| ----------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
+| ![3D Night Desk Hero](docs/media/01-hero-3d-desk.png) | ![Projects and Padlock](docs/media/02-projects-work.png) | ![Monitor Terminal Easter Egg](docs/media/03-terminal-easter-egg.png) |
+
+| AI Desk Companion (Claude)                                  | Contact & Hologram Globe                                           | Mobile Responsive View                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| ![AI Robot Companion](docs/media/04-ai-robot-assistant.png) | ![Contact and Hologram Globe](docs/media/05-contact-and-globe.png) | ![Mobile Responsive View](docs/media/06-mobile-view.png) |
+
+---
+
+## Featured Projects (Verified from `papun-00` Repositories)
+
+| Project                              | Stack                                                                 | Links                                                                                                          |
+| ------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Nexovate Media** (Branding Studio) | HTML5, CSS3, ES6 Modules, Canvas 2D, EN/HI/OR i18n, CSP/Trusted Types | [Live Demo](https://papun-00.github.io/Nexovate-Media/) · [GitHub](https://github.com/papun-00/Nexovate-Media) |
+| **Alashore Marine Exports**          | Rust, Dioxus 0.6 (WASM), Axum 0.7, Tailwind CSS, IBM Carbon, OWASP    | [GitHub](https://github.com/papun-00/alashore-marine-exports)                                                  |
+| **Nexora Workflow Platform**         | Next.js 15, NestJS 11, TypeScript, PostgreSQL RLS, Prisma, BullMQ     | [GitHub](https://github.com/papun-00/nexora-workflow-platform)                                                 |
+| **Cyfen Labs Private Limited**       | Trainee System Engineer Intern — OWASP & security engineering         | Unlocked in-app via `0802` padlock                                                                             |
+| **NR Cyber Defense Portfolio**       | React 19, Vite 8, Tailwind CSS v4, WebCrypto API, WAF Sandbox         | [GitHub](https://github.com/papun-00/nr-portfolio)                                                             |
 
 ---
 
@@ -25,7 +40,7 @@
   - Full **`prefers-reduced-motion`** support across animations, 3D oscillations, smooth scroll, and custom cursor.
 - **Clickable 3D Props & Easter Eggs:**
   - **Primary VS Code Monitor (`>_ Terminal`):** Interactive shell supporting `help`, `about`, `projects`, `skills`, `contact`, `sudo`, and `clear`.
-  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock the **Cyfen Labs** security venture case study.
+  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock the **Cyfen Labs** security internship case study.
   - **Server Rack & Docker Whale:** Inspect Git, GitHub, Docker, and AWS tooling.
   - **Draggable Bloch Sphere Qubit:** Interactive 3D quantum state vector inspector (`θ`, `φ`, and basis probabilities).
   - **Konark Chakra Wall Clock & Pattachitra Art:** Live Bhubaneswar IST clock and Odisha heritage showcase.
@@ -62,6 +77,8 @@
 ├── .github/
 │   ├── workflows/ci.yml        # Lint, format, typecheck, unit, build, Playwright E2E
 │   └── dependabot.yml          # Weekly npm & GitHub Actions dependency updates
+├── docs/
+│   └── media/                  # Real screenshots (.png) & LinkedIn demo video (.webm)
 ├── e2e/
 │   └── portfolio.spec.ts       # Playwright end-to-end tests
 ├── public/
@@ -87,7 +104,7 @@
 │   │   └── PortfolioExperience.tsx
 │   ├── data/                   # Single source of truth: profile.ts, projects.ts, skills.ts, journey.ts
 │   ├── hooks/                  # useLoFiRadio, useReducedMotion, useHoverCursor
-│   ├── lib/                    # rateLimit.ts, validation.ts, padlock.ts, terminal.ts
+│   ├── lib/                    # rateLimit.ts, validation.ts, padlock.ts, terminal.ts, siteUrl.ts
 │   └── test/                   # Vitest + React Testing Library test suite
 ├── .env.example
 ├── next.config.ts
@@ -143,7 +160,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run lint         # ESLint check
 npm run format:check # Prettier check
-npm run typecheck    # TypeScript strict check
+npm run typecheck    # Next.js typegen + TypeScript strict check
 npm test             # Vitest unit & component suite
 npm run build        # Production Next.js build
 npm run test:e2e     # Playwright end-to-end suite
@@ -162,23 +179,31 @@ Connecting this GitHub repository to Vercel enables automatic CI/CD deployments:
 
 1. Sign in to [vercel.com](https://vercel.com) with your GitHub account (`papun-00`).
 2. Click **Add New... → Project** and import **`papun-00/nihar-portfolio`**.
-3. Keep the detected **Next.js** framework preset (`npm run build`).
-4. Expand **Environment Variables** and add your secrets (`ANTHROPIC_API_KEY`, `CONTACT_RECIPIENT_EMAIL`, and optionally `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`).
-5. Click **Deploy**.
+3. Set a unique **Project Name** (for example `nihar-ranjan-portfolio` or `papun-nihar-portfolio` — `nihar-portfolio.vercel.app` is already taken by another Vercel user).
+4. Keep the detected **Next.js** framework preset (`npm run build`).
+5. Expand **Environment Variables** and add your secrets (`ANTHROPIC_API_KEY`, `CONTACT_RECIPIENT_EMAIL`, and optionally `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`).
+6. Click **Deploy**.
+
+Alternatively, deploy straight from your terminal in two commands:
+
+```bash
+npx vercel login
+npx vercel --prod --name nihar-ranjan-portfolio
+```
 
 ---
 
 ## Connecting a Custom Domain
 
-Once your Vercel project is live, you can attach a custom domain (for example `nihar.dev`):
+Once your Vercel project is live, you can attach a custom domain you own:
 
 1. Open your project in the **Vercel Dashboard** and go to **Settings → Domains**.
-2. Enter your domain (e.g., `nihar.dev`) and click **Add**.
-3. Follow Vercel's prompt to configure DNS records at your domain registrar:
-   - **Apex domain (`nihar.dev`):** Add an `A` record pointing `@` to `76.76.21.21` (or the IP shown in Vercel).
-   - **Subdomain (`www.nihar.dev`):** Add a `CNAME` record pointing `www` to `cname.vercel-dns.com`.
+2. Enter your domain (e.g., `your-custom-domain.dev`) and click **Add**.
+3. Configure DNS records at your domain registrar as prompted by Vercel:
+   - **Apex domain:** Add an `A` record pointing `@` to `76.76.21.21` (or the IP displayed in Vercel).
+   - **Subdomain (`www`):** Add a `CNAME` record pointing `www` to `cname.vercel-dns.com`.
 4. Wait for DNS propagation — Vercel automatically provisions and renews the **HTTPS/TLS certificate**.
-5. Update `NEXT_PUBLIC_SITE_URL` in **Settings → Environment Variables** to `https://your-domain.com` and redeploy so OpenGraph, `robots.txt`, and `sitemap.xml` point to your custom domain.
+5. Update `NEXT_PUBLIC_SITE_URL` in **Settings → Environment Variables** to `https://your-custom-domain.dev` and redeploy so OpenGraph, `robots.txt`, and `sitemap.xml` use your domain.
 
 ---
 

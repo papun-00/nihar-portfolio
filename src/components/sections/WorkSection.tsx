@@ -181,8 +181,8 @@ function ProjectCard({
           {isLocked ? (
             <div className="mt-3 rounded-xl border border-dashed border-[#f5a54a]/50 bg-[var(--surface-card-inner)] p-4">
               <p className="text-sm text-[var(--text-muted)]">
-                Classified security venture build. Enter the 4-digit PIN (hint hidden on the sticky
-                note &amp; terminal) to unlock this case study.
+                Classified Cyfen Labs security build. Enter the 4-digit PIN (hint hidden on the
+                sticky note &amp; terminal) to unlock this case study.
               </p>
             </div>
           ) : (
@@ -207,8 +207,8 @@ function ProjectCard({
           </ul>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-[var(--surface-glass-border)] flex items-center justify-between gap-4">
-          <span className="truncate font-mono text-xs text-[var(--text-muted)]">
+        <div className="mt-6 pt-4 border-t border-[var(--surface-glass-border)] flex flex-wrap items-center justify-between gap-3">
+          <span className="min-w-0 flex-1 truncate font-mono text-xs text-[var(--text-muted)]">
             {isLocked ? "Enter 4-digit PIN to inspect" : project.summary}
           </span>
           {isLocked ? (
@@ -221,7 +221,18 @@ function ProjectCard({
               <span>Unlock Case Study</span>
             </button>
           ) : (
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/12 px-3 py-2 font-mono text-[11px] font-semibold text-[var(--status-green)] transition-colors hover:border-emerald-500 hover:bg-emerald-500/20"
+                >
+                  <span>Live</span>
+                  <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                </a>
+              )}
               {project.href && (
                 <a
                   href={project.href}
@@ -400,7 +411,18 @@ export default function WorkSection({
                   </span>
                 ))}
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {selected.liveUrl && (
+                  <a
+                    href={selected.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/45 bg-emerald-500/12 px-4 py-2 text-xs font-semibold text-[var(--status-green)] transition-colors hover:border-emerald-500"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                  </a>
+                )}
                 {selected.href && (
                   <a
                     href={selected.href}

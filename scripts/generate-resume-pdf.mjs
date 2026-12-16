@@ -116,14 +116,11 @@ addSectionHeader("Technical Skills & Interests");
 const skillRows = [
   [
     "Development:",
-    "Full Stack Development, Web Design, React, Next.js, TypeScript, Node.js, Tailwind CSS",
+    "Full Stack Development, TypeScript, React, Next.js, NestJS, Rust (Dioxus / Axum)",
   ],
-  ["Tools & Cloud:", "Git, GitHub, Docker, AWS, DevOps and Cloud Infrastructure"],
-  ["Core CS:", "Data Structures & Algorithms, Software Engineering"],
-  [
-    "Emerging & Focus:",
-    "AI, Machine Learning, Cybersecurity, UI/UX, Web Animations, Quantum Computing",
-  ],
+  ["Tools & Cloud:", "Git, GitHub, Docker, PostgreSQL, Prisma, Redis, AWS, Cloud Infrastructure"],
+  ["Core CS:", "Data Structures & Algorithms, Software Engineering, OWASP Security"],
+  ["Emerging & Focus:", "AI, Machine Learning, Cybersecurity, UI/UX, WebGL, Quantum Computing"],
 ];
 for (const [label, value] of skillRows) {
   addText(label, 48, y, "F2", 9.5, [0.1, 0.12, 0.18]);
@@ -135,24 +132,24 @@ for (const [label, value] of skillRows) {
 addSectionHeader("Selected Projects");
 const projects = [
   {
-    name: "Nexovate Media  |  Healthcare Web",
-    desc: "Modern medical website with calm visual hierarchy, structured service sections, and accessible navigation.",
+    name: "Nexovate Media  |  Branding Studio Web (Live on GitHub Pages)",
+    desc: "Modular, CSP and Trusted Types hardened studio web app with 14 panels, ROI estimator, and EN/HI/OR i18n.",
   },
   {
-    name: "Alashore Marine Exports  |  Business Web",
-    desc: "Corporate website for a marine and export company showcasing product categories and trade contact flows.",
+    name: "Alashore Marine Exports  |  Rust Dioxus 0.6 WASM + Axum 0.7 API",
+    desc: "Three-crate full-stack Rust web application with IBM Carbon styling, OWASP middleware, and 43 tests.",
   },
   {
-    name: "Kepler.gl Geospatial  |  WebGL & deck.gl Exploration",
-    desc: "WebGL geospatial analytics workspace fork with deck.gl, MapLibre GL, React, Redux, and DuckDB.",
+    name: "Nexora Workflow Platform  |  Full Stack SaaS (Next.js 15 + NestJS 11)",
+    desc: "Multi-tenant workflow hub with PostgreSQL RLS, Prisma, Socket.IO, BullMQ rules, and Argon2id auth.",
   },
   {
-    name: "Cyfen Labs  |  Security Venture",
-    desc: "Technology and cybersecurity venture focused on defensive web tooling, containerized workflows, and security-first builds.",
+    name: "Cyfen Labs Private Limited  |  Trainee System Engineer Intern",
+    desc: "Applied OWASP security controls, defensive web tooling, and hardened containerized application architectures.",
   },
   {
-    name: "Nexora Workflow Platform  |  Full Stack SaaS",
-    desc: "Multi-tenant workflow platform built in a pnpm monorepo with Next.js 15, NestJS 11, PostgreSQL RLS, Prisma, Socket.IO, and BullMQ.",
+    name: "NR Cyber Defense Portfolio  |  Interactive AppSec Suite (React 19)",
+    desc: "Browser security lab featuring WAF injection sandbox, header/TLS auditor, WebCrypto SHA-256, and entropy lab.",
   },
 ];
 

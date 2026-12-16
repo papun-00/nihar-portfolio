@@ -15,110 +15,68 @@ export interface ProjectItem {
     deploy: string;
   };
   linkLabel: string;
+  liveUrl?: string;
   href?: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: "nexovate-media",
-    monoLabel: "01 · HEALTHCARE · WEB",
+    monoLabel: "01 · BRANDING STUDIO · WEB",
     title: "Nexovate Media",
     description:
-      "A modern medical website built with a calm visual hierarchy, structured service sections, and accessible navigation so visitors can find care information quickly.",
+      "Modular, CSP-hardened branding and digital marketing studio website built with zero-build-step ES6 modules, 14 horizontal-scroll panels, an interactive ROI estimator (INR/USD), native dialogs, and EN/HI/OR i18n.",
     summary:
-      "End-to-end healthcare web presence focused on clarity, mobile readability, and dependable performance across devices.",
+      "Live interactive branding studio featuring 14 scroll panels, multilingual EN/HI/OR UI, and Trusted Types CSP.",
     highlights: [
-      "Structured information architecture tailored for healthcare services and patient inquiries",
-      "Responsive layout engineered for fast loading and clean mobile reading",
-      "Consistent dark-and-light surface contrast with clear typography and accessible forms",
+      "14 interactive horizontal-scroll desktop panels with responsive vertical mobile layout",
+      "Real-time campaign analytics switcher (7D/30D/90D/YTD) and INR/USD ROI estimator",
+      "Defense-in-depth client security with strict CSP, Trusted Types, honeypot, and zero innerHTML sinks",
     ],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "UI/UX", "Responsive Web"],
+    tags: ["HTML5", "CSS3", "ES6 Modules", "Canvas 2D", "i18n (EN/HI/OR)", "CSP"],
     accent: "blue",
     stages: {
-      idea: "Map patient and clinic discovery needs into clear service journeys",
-      design: "Calm medical palette, trustworthy typography, and uncluttered card hierarchy",
-      build: "Modular React components with semantic landmarks and responsive grid views",
-      deploy: "Production build optimization, metadata setup, and cross-device verification",
+      idea: "Deliver a zero-bundler, instant-loading digital agency showcase for Bhubaneswar's Nexovate Media",
+      design:
+        "14-panel horizontal editorial system with custom CSS tokens and multilingual typography",
+      build:
+        "Modular ES6 scripts, Canvas hero network, ROI calculator, and native accessible <dialog> modals",
+      deploy: "Hardened CSP/Trusted Types policies and live production hosting on GitHub Pages",
     },
-    linkLabel: "View project",
+    linkLabel: "Case Study",
+    liveUrl: "https://papun-00.github.io/Nexovate-Media/",
+    href: "https://github.com/papun-00/Nexovate-Media",
   },
   {
     id: "alashore-marine-exports",
-    monoLabel: "02 · BUSINESS · WEB",
+    monoLabel: "02 · RUST · FULL STACK WEB",
     title: "Alashore Marine Exports",
     description:
-      "A corporate web presence for a marine and export company showcasing product categories, sourcing standards, and direct trade contact workflows.",
+      "Full-stack Rust web application for an Indian frozen seafood exporter, uniting a Dioxus 0.6 WebAssembly SPA styled with Tailwind CSS & IBM Carbon tokens and an OWASP-hardened Axum 0.7 REST API.",
     summary:
-      "Professional B2B business website designed to communicate reliability and global export readiness with straightforward product browsing.",
+      "Three-crate Rust workspace (Dioxus 0.6 WASM + Axum 0.7 API + shared contracts) with 43 passing tests.",
     highlights: [
-      "Organized marine product catalog and company overview for international trade partners",
-      "Clean visual pacing with durable responsive grids for desktop and mobile buyers",
-      "Direct inquiry pathway built around clarity and trustworthy presentation",
+      "Config-driven product catalog with HS codes, export certifications, stats, and buyer inquiry workflows",
+      "Shared Rust types crate enforcing compile-time API contract safety across frontend and backend",
+      "OWASP security middleware (CSP, X-Frame-Options, CORS allowlist, input sanitization) & 43 workspace tests",
     ],
-    tags: ["React", "Next.js", "Web Design", "SEO", "Production UI"],
+    tags: ["Rust", "Dioxus 0.6 (WASM)", "Axum 0.7", "Tailwind CSS", "IBM Carbon", "OWASP"],
     accent: "amber",
     stages: {
-      idea: "Translate export capabilities and product lines into an approachable web catalog",
-      design: "Structured corporate layout balancing marine visuals with scannable specs",
-      build: "Reusable product showcase sections and fast static page rendering",
-      deploy: "SEO metadata tuning, image optimization, and live static hosting setup",
-    },
-    linkLabel: "View project",
-  },
-  {
-    id: "kepler-gl",
-    monoLabel: "03 · GEOSPATIAL · WEBGL",
-    title: "Kepler.gl Geospatial",
-    description:
-      "WebGL-powered geospatial exploration workspace maintained via GitHub fork for rendering large-scale location datasets, trip paths, and dynamic spatial aggregations in the browser.",
-    summary:
-      "Large-scale location analytics suite built on deck.gl, MapLibre GL, React, Redux, and DuckDB workspaces.",
-    highlights: [
-      "Modular monorepo spanning @kepler.gl layers, schemas, DuckDB integration, and AI assistant packages",
-      "Renders dense point clouds, arcs, polygons, and vector tile layers with interactive time filtering",
-      "Embeddable React + Redux state architecture supporting customizable basemaps and UMD browser builds",
-    ],
-    tags: ["TypeScript", "React", "Redux", "deck.gl", "MapLibre GL", "WebGL"],
-    accent: "amber",
-    stages: {
-      idea: "Explore high-volume geospatial and mobility datasets interactively in any modern browser",
+      idea: "Engineer an end-to-end, memory-safe B2B seafood export portal and inquiry backend in Rust",
       design:
-        "Multi-layer GIS control panel with histogram timelines, color ramps, and dark map styling",
+        "IBM Carbon monochrome/blue visual language with clean export specs and certification badges",
       build:
-        "Deck.gl GPU layers, Redux task reducers, DuckDB queries, and typed modular workspaces",
+        "Dioxus 0.6 WASM frontend, Axum 0.7 handlers/middleware, and shared payload validation crate",
       deploy:
-        "Monorepo workspace tooling, browser UMD bundle builds, and public GitHub fork hosting",
+        "43 Cargo workspace integration tests, clippy verification, and public GitHub repository",
     },
-    linkLabel: "View project",
-    href: "https://github.com/papun-00/kepler.gl",
-  },
-  {
-    id: "cyfen-labs",
-    monoLabel: "04 · SECURITY · VENTURE",
-    title: "Cyfen Labs",
-    description:
-      "A technology and cybersecurity venture focused on security-first software engineering, defensive web tooling, and modern full stack infrastructure.",
-    summary:
-      "Independent engineering initiative uniting practical web security principles with cloud-ready application architecture.",
-    highlights: [
-      "Security-minded architecture focusing on safe defaults, clean boundaries, and resilience",
-      "Exploration across web application hardening, containerized workflows, and cloud tooling",
-      "Built as a practical launchpad for experiments in security engineering and modern software",
-    ],
-    tags: ["Cybersecurity", "Docker", "AWS", "Node.js", "Architecture"],
-    accent: "blue",
-    locked: true,
-    stages: {
-      idea: "Establish a dedicated engineering umbrella for secure web builds and security research",
-      design: "Technical identity grounded in precision mono typography and restrained contrast",
-      build: "Modular tooling experiments, containerized services, and security-first templates",
-      deploy: "Continuous iteration across infrastructure, testing, and public documentation",
-    },
-    linkLabel: "View project",
+    linkLabel: "Case Study",
+    href: "https://github.com/papun-00/alashore-marine-exports",
   },
   {
     id: "nexora-workflow-platform",
-    monoLabel: "05 · SAAS · FULL STACK",
+    monoLabel: "03 · SAAS · FULL STACK",
     title: "Nexora Workflow Platform",
     description:
       "Multi-tenant SaaS workflow and productivity platform built in a pnpm monorepo with Next.js 15, NestJS 11, PostgreSQL RLS, Prisma, Socket.IO, and BullMQ automation rules.",
@@ -140,8 +98,59 @@ export const PROJECTS: ProjectItem[] = [
       deploy:
         "Docker Compose stack, PostgreSQL migrations & seeding, and GitHub Actions CI + E2E test suite",
     },
-    linkLabel: "View project",
+    linkLabel: "Case Study",
     href: "https://github.com/papun-00/nexora-workflow-platform",
+  },
+  {
+    id: "cyfen-labs",
+    monoLabel: "04 · SECURITY · INTERNSHIP",
+    title: "Cyfen Labs",
+    description:
+      "Security engineering work as Trainee System Engineer Intern at Cyfen Labs Private Limited, focused on defensive web tooling, secure system architecture, and hardened full stack applications.",
+    summary:
+      "Security engineering internship & defensive web tooling initiative focused on safe defaults and resilient systems.",
+    highlights: [
+      "Applied OWASP security controls, clean trust boundaries, and input validation across web builds",
+      "Explored web application hardening, containerized workflows, and automated security telemetry",
+      "Built practical security prototypes combining full stack engineering with defensive diagnostics",
+    ],
+    tags: ["Cybersecurity", "Docker", "AWS", "Node.js", "OWASP"],
+    accent: "blue",
+    locked: true,
+    stages: {
+      idea: "Bridge full stack engineering with practical defensive security workflows at Cyfen Labs",
+      design:
+        "Technical architecture grounded in least privilege, safe defaults, and precision telemetry",
+      build: "Modular security tooling experiments, containerized services, and hardened templates",
+      deploy: "Continuous verification across infrastructure, testing, and security audits",
+    },
+    linkLabel: "Case Study",
+  },
+  {
+    id: "nr-cyber-portfolio",
+    monoLabel: "05 · SECURITY LAB · WEB",
+    title: "NR Cyber Defense Portfolio",
+    description:
+      "Interactive cybersecurity defense station featuring a real-time WAF & SQLi/XSS injection sandbox, HTTP security header & TLS auditor, port recon scanner, WebCrypto SHA-256 hasher, and entropy lab.",
+    summary:
+      "Client-side security testing suite with WAF sandbox, header auditor, packet sniffer, and CLI built in React 19.",
+    highlights: [
+      "Live WAF & injection vector defense sandbox detecting SQLi, XSS, RCE, and path traversal payloads",
+      "WebCrypto SHA-256 cryptographic hasher and Shannon password entropy calculator",
+      "Simulated packet sniffer, port recon scanner, and dual light/obsidian cyber theme system",
+    ],
+    tags: ["React 19", "Vite 8", "Tailwind CSS v4", "WebCrypto API", "Framer Motion", "AppSec"],
+    accent: "amber",
+    stages: {
+      idea: "Turn passive security skills into an interactive browser-based defense & diagnostics playground",
+      design:
+        "Dual high-contrast light and obsidian cyber color systems with interactive terminal widgets",
+      build:
+        "React 19 + React Router v7 modules with WebCrypto API, Web Audio synthesizer, and Motion animations",
+      deploy: "Production Vite bundle and public source repository on GitHub",
+    },
+    linkLabel: "Case Study",
+    href: "https://github.com/papun-00/nr-portfolio",
   },
 ];
 
