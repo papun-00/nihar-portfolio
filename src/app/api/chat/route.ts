@@ -52,9 +52,9 @@ function buildOfflineReply(query: string): string {
     q.includes("nexovate") ||
     q.includes("alashore") ||
     q.includes("nexora") ||
-    q.includes("kepler")
+    q.includes("cyber")
   ) {
-    return `Nihar built Nexovate Media (healthcare web), Alashore Marine Exports (business export web), Kepler.gl Geospatial (WebGL/deck.gl geospatial fork on GitHub), Cyfen Labs (security venture — crack the 4-digit padlock using 0 + his B.Tech CGPA digits!), and Nexora Workflow Platform (full-stack Next.js 15 + NestJS 11 + PostgreSQL RLS + BullMQ SaaS).`;
+    return `Nihar built Nexovate Media (live CSP-hardened branding studio at papun-00.github.io/Nexovate-Media), Alashore Marine Exports (full-stack Rust Dioxus 0.6 WASM + Axum 0.7 API), Nexora Workflow Platform (Next.js 15 + NestJS 11 + PostgreSQL RLS + BullMQ SaaS), NR Cyber Defense Portfolio (React 19 WAF & WebCrypto lab), and security engineering work at Cyfen Labs (crack the 4-digit padlock using 0 + his B.Tech CGPA digits!).`;
   }
   if (
     q.includes("skill") ||
@@ -63,7 +63,7 @@ function buildOfflineReply(query: string): string {
     q.includes("cloud") ||
     q.includes("quantum")
   ) {
-    return `Nihar works with React, Next.js, Node.js, TypeScript, Tailwind CSS, Git, GitHub, and Docker, and is actively exploring AI, Machine Learning, Cybersecurity, AWS & Cloud Infrastructure, DevOps, and Quantum Computing.`;
+    return `Nihar works with TypeScript, React, Next.js, NestJS, Node.js, Rust (Dioxus & Axum), PostgreSQL, Tailwind CSS, Git, GitHub, and Docker, and is actively exploring AI, Machine Learning, Cybersecurity, AWS & Cloud Infrastructure, DevOps, and Quantum Computing.`;
   }
   if (
     q.includes("education") ||

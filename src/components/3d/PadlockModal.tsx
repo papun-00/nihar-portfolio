@@ -76,7 +76,7 @@ export default function PadlockModal({ open, onClose, onUnlocked }: PadlockModal
             </span>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent-blue)]">
-                04 · SECURITY · VENTURE
+                04 · SECURITY · INTERNSHIP
               </p>
               <h3 className="text-lg font-bold">Unlock Cyfen Labs</h3>
             </div>

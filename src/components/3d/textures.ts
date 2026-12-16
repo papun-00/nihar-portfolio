@@ -519,11 +519,11 @@ export function createResumeSheetTexture(): THREE.CanvasTexture {
   ctx.font = "bold 18px monospace";
   ctx.fillText("SELECTED WORK", 48, 506);
   const items = [
-    "• Nexovate Media (Healthcare Web)",
-    "• Alashore Marine Exports (Business Web)",
-    "• Kepler.gl Geospatial (WebGL / deck.gl)",
-    "• Cyfen Labs (Security Venture)",
+    "• Nexovate Media (Branding Studio · Live)",
+    "• Alashore Marine Exports (Rust Dioxus + Axum)",
     "• Nexora Workflow Platform (Next.js + NestJS)",
+    "• Cyfen Labs (Security Engineering Intern)",
+    "• NR Cyber Defense Portfolio (React 19 Lab)",
   ];
   ctx.fillStyle = "#2b3242";
   items.forEach((it, idx) => {

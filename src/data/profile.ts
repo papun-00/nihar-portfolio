@@ -15,7 +15,7 @@ export const CYFEN_PASSCODE = "0802";
 export const SITE_META = {
   title: "Nihar Ranjan Mohapatra | Full Stack Developer",
   description:
-    "Interactive 3D developer portfolio of Nihar Ranjan Mohapatra — Full Stack Developer and B.Tech CSE student at Gandhi Engineering College, Bhubaneswar, India exploring AI, cybersecurity, cloud, and quantum computing.",
+    "Interactive 3D developer portfolio of Nihar Ranjan Mohapatra — Full Stack Developer and B.Tech CSE student at Gandhi Engineering College, Bhubaneswar, India building with Next.js, NestJS, Rust, Cloud, and Cybersecurity.",
   author: "Nihar Ranjan Mohapatra",
   location: "Bhubaneswar, Odisha, India",
   email: "nmohapatra079@gmail.com",
@@ -31,7 +31,7 @@ export const HERO_CODE_LINES = [
   '  name: "Nihar Ranjan Mohapatra",',
   '  role: "Full Stack Developer",',
   '  education: "B.Tech CSE",',
-  '  stack: ["React", "Next.js", "Node", "Docker", "AWS"],',
+  '  stack: ["Next.js", "NestJS", "Rust", "Docker", "AWS"],',
   '  interests: ["AI", "Cybersecurity", "Quantum Computing"],',
   '  motto: "Code. Secure. Build. Repeat.",',
   '  status: "open to opportunities"',
@@ -41,19 +41,19 @@ export const HERO_CODE_LINES = [
 export const PROJECT_BUILD_STACK = [
   {
     label: "Languages",
-    value: "TypeScript, JavaScript, SQL, HTML5, CSS3",
+    value: "TypeScript, JavaScript, Rust, Python, SQL, HTML5, CSS3",
   },
   {
     label: "Frontend & WebGL",
-    value: "Next.js, React, Tailwind CSS, Three.js, Redux, deck.gl, MapLibre GL",
+    value: "Next.js, React 19, Dioxus WASM, Tailwind CSS, Three.js, Canvas 2D",
   },
   {
     label: "Backend & Data",
-    value: "NestJS, Node.js, PostgreSQL (RLS), Prisma, Redis / BullMQ, Socket.IO",
+    value: "NestJS, Axum, Node.js, PostgreSQL (RLS), Prisma, Redis / BullMQ, Socket.IO",
   },
   {
     label: "Cloud & Security",
-    value: "Docker, AWS, Git & GitHub Actions, Argon2id, JWT Rotation, GSAP",
+    value: "Docker, AWS, GitHub Actions, Argon2id, JWT Rotation, OWASP / CSP",
   },
 ];
 
