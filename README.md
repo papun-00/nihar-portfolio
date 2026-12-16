@@ -1,36 +1,193 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nihar Ranjan Mohapatra — Interactive 3D Developer Portfolio
+
+> **Code. Secure. Build. Repeat.** — An interactive 3D night-desk developer workspace built with Next.js 16, React Three Fiber, GSAP, Tailwind CSS, and an AI desk companion powered by Anthropic Claude.
+
+## Live Demo
+
+- **Production URL:** [`https://nihar-portfolio.vercel.app`](https://nihar-portfolio.vercel.app) _(placeholder — replace with your assigned Vercel or custom domain URL after connecting the repo)_
+- **Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
+
+---
+
+## Preview & Screenshots
+
+| Desktop 3D Night Desk                                    | Interactive Props & Terminal                                 | Mobile & Lite 2D Experience                             |
+| -------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------- |
+| _Screenshot / GIF placeholder (`docs/hero-3d-desk.gif`)_ | _Screenshot / GIF placeholder (`docs/terminal-padlock.png`)_ | _Screenshot / GIF placeholder (`docs/mobile-view.png`)_ |
+
+---
+
+## Features
+
+- **Interactive 3D Developer Desk (Three.js / R3F):**
+  - Dynamic **Day / Evening / Night** lighting synced to local time plus a tactile **Lights off / Lights on** hanging pull-cord toggle.
+  - **Lazy-loaded WebGL canvas** with instant 2D atmospheric fallback (`DeskFallback`) and automatic **Lite 2D mode** on mobile or low-end hardware.
+  - Full **`prefers-reduced-motion`** support across animations, 3D oscillations, smooth scroll, and custom cursor.
+- **Clickable 3D Props & Easter Eggs:**
+  - **Primary VS Code Monitor (`>_ Terminal`):** Interactive shell supporting `help`, `about`, `projects`, `skills`, `contact`, `sudo`, and `clear`.
+  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock the **Cyfen Labs** security venture case study.
+  - **Server Rack & Docker Whale:** Inspect Git, GitHub, Docker, and AWS tooling.
+  - **Draggable Bloch Sphere Qubit:** Interactive 3D quantum state vector inspector (`θ`, `φ`, and basis probabilities).
+  - **Konark Chakra Wall Clock & Pattachitra Art:** Live Bhubaneswar IST clock and Odisha heritage showcase.
+  - **Lo-Fi Desk Radio:** Zero-dependency Web Audio API Rhodes-style chord synthesizer (off by default).
+  - **Hologram Globe:** 60fps Canvas 2D wireframe globe focused on Bhubaneswar (`20.2961° N · 85.8245° E`).
+- **AI Desk Companion (`RobotCompanion`):**
+  - Pointer-following desktop assistant backed by `/api/chat` using the Anthropic Claude Messages API, with graceful offline profile fallback when no API key is configured.
+- **Portfolio Chapters & Mini-Game:**
+  - **Guided Camera Tour** across all 9 chapters (`Desk Overview`, `Work`, `Case Studies`, `Skills Book`, `Retro Mini-Game`, `Résumé PDF`, `Journey`, `Beyond Code`, `Contact`).
+  - **Playable Side-Monitor Arcade:** 32-diamond _Code Block Runner_ platformer with keyboard and mobile touch controls.
+  - **Interactive Résumé Viewer & PDF Download:** Clean preview plus instant download of `/Nihar-Ranjan-Mohapatra-Resume.pdf`.
+  - **Achievement System:** 8 unlockable workspace milestones with persistent `localStorage` state and toast notifications.
+- **Production Security & Reliability:**
+  - Strict CSP, `X-Frame-Options: DENY`, `Referrer-Policy`, `X-Content-Type-Options`, `Permissions-Policy`, and HSTS configured in `next.config.ts`.
+  - IP-based rate limiting, honeypot spam protection, and shared client/server input validation on `/api/chat` and `/api/contact`.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript (strict mode)
+- **Styling & Animation:** Tailwind CSS v4, GSAP + ScrollTrigger, Lenis, Phosphor Icons
+- **3D & Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei`, HTML5 Canvas 2D, Web Audio API
+- **AI & Backend:** Next.js Route Handlers (`/api/chat`, `/api/contact`), Anthropic Claude API, optional Resend email delivery
+- **Testing & Quality:** Vitest, React Testing Library, Playwright, ESLint, Prettier, Lighthouse (100/100/100/100 Desktop & Mobile)
+- **CI/CD & Hosting:** GitHub Actions, Dependabot, Vercel
+
+---
+
+## Folder Structure
+
+```text
+.
+├── .github/
+│   ├── workflows/ci.yml        # Lint, format, typecheck, unit, build, Playwright E2E
+│   └── dependabot.yml          # Weekly npm & GitHub Actions dependency updates
+├── e2e/
+│   └── portfolio.spec.ts       # Playwright end-to-end tests
+├── public/
+│   └── Nihar-Ranjan-Mohapatra-Resume.pdf
+├── scripts/
+│   └── generate-resume-pdf.mjs # Reproducible PDF résumé generator
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── chat/route.ts   # Rate-limited Claude AI companion endpoint
+│   │   │   └── contact/route.ts# Rate-limited & validated contact form endpoint
+│   │   ├── globals.css
+│   │   ├── icon.tsx
+│   │   ├── layout.tsx
+│   │   ├── opengraph-image.tsx
+│   │   ├── page.tsx
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
+│   ├── components/
+│   │   ├── 3d/                 # Desk scene, robot, qubit, server rack, padlock, radio, globe
+│   │   ├── sections/           # Hero, Work, SkillsBook, RetroMiniGame, Resume, Journey, BeyondCode, Contact
+│   │   ├── ui/                 # Navbar & drawer, buttons, glass cards, achievements & toasts, loading pill, cursor
+│   │   └── PortfolioExperience.tsx
+│   ├── data/                   # Single source of truth: profile.ts, projects.ts, skills.ts, journey.ts
+│   ├── hooks/                  # useLoFiRadio, useReducedMotion, useHoverCursor
+│   ├── lib/                    # rateLimit.ts, validation.ts, padlock.ts, terminal.ts
+│   └── test/                   # Vitest + React Testing Library test suite
+├── .env.example
+├── next.config.ts
+├── playwright.config.ts
+├── vercel.json
+└── vitest.config.mts
+```
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js `>= 22.0.0`
+- npm `>= 10`
+
+### 1. Install Dependencies
+
+```bash
+git clone https://github.com/papun-00/nihar-portfolio.git
+cd nihar-portfolio
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Copy the example environment file and populate secrets locally (never commit `.env.local`):
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable                  | Required | Description                                                                                      |
+| ------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `ANTHROPIC_API_KEY`       | Optional | Claude API key for live AI robot responses (falls back to built-in profile replies when omitted) |
+| `ANTHROPIC_MODEL`         | Optional | Claude model ID (defaults to `claude-sonnet-4-20250514`)                                         |
+| `CONTACT_RECIPIENT_EMAIL` | Optional | Destination email for contact submissions                                                        |
+| `CONTACT_FROM_EMAIL`      | Optional | Sender address when `RESEND_API_KEY` is configured                                               |
+| `RESEND_API_KEY`          | Optional | Resend API key for forwarding contact form messages via email                                    |
+| `NEXT_PUBLIC_SITE_URL`    | Optional | Canonical site URL for OpenGraph, `robots.txt`, and `sitemap.xml`                                |
+
+### 3. Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Verify & Test
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint         # ESLint check
+npm run format:check # Prettier check
+npm run typecheck    # TypeScript strict check
+npm test             # Vitest unit & component suite
+npm run build        # Production Next.js build
+npm run test:e2e     # Playwright end-to-end suite
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Connecting this GitHub repository to Vercel enables automatic CI/CD deployments:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Pushes to `main`** automatically deploy to **Production**.
+- **Pull Requests** automatically generate a live **Preview URL**.
 
-## Deploy on Vercel
+### Step-by-Step Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Sign in to [vercel.com](https://vercel.com) with your GitHub account (`papun-00`).
+2. Click **Add New... → Project** and import **`papun-00/nihar-portfolio`**.
+3. Keep the detected **Next.js** framework preset (`npm run build`).
+4. Expand **Environment Variables** and add your secrets (`ANTHROPIC_API_KEY`, `CONTACT_RECIPIENT_EMAIL`, and optionally `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`).
+5. Click **Deploy**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Connecting a Custom Domain
+
+Once your Vercel project is live, you can attach a custom domain (for example `nihar.dev`):
+
+1. Open your project in the **Vercel Dashboard** and go to **Settings → Domains**.
+2. Enter your domain (e.g., `nihar.dev`) and click **Add**.
+3. Follow Vercel's prompt to configure DNS records at your domain registrar:
+   - **Apex domain (`nihar.dev`):** Add an `A` record pointing `@` to `76.76.21.21` (or the IP shown in Vercel).
+   - **Subdomain (`www.nihar.dev`):** Add a `CNAME` record pointing `www` to `cname.vercel-dns.com`.
+4. Wait for DNS propagation — Vercel automatically provisions and renews the **HTTPS/TLS certificate**.
+5. Update `NEXT_PUBLIC_SITE_URL` in **Settings → Environment Variables** to `https://your-domain.com` and redeploy so OpenGraph, `robots.txt`, and `sitemap.xml` point to your custom domain.
+
+---
+
+## Contact & Links
+
+- **GitHub:** [https://github.com/papun-00](https://github.com/papun-00)
+- **LinkedIn:** [https://www.linkedin.com/in/nihar-mohapatra/](https://www.linkedin.com/in/nihar-mohapatra/)
+- **Email:** [nmohapatra079@gmail.com](mailto:nmohapatra079@gmail.com)
+
+---
+
+Licensed under the [MIT License](LICENSE).
