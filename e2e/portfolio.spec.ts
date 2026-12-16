@@ -132,6 +132,7 @@ test.describe("Portfolio E2E suite", () => {
   test("renders cleanly on mobile viewport without horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(1100);
 
     await expect(page.getByRole("heading", { name: /Hi, I'm Nihar\./i })).toBeVisible();
     await expect(page.locator("#home").getByText("nihar.ts")).toBeVisible();
@@ -141,9 +142,22 @@ test.describe("Portfolio E2E suite", () => {
     );
     expect(hasOverflow).toBe(false);
 
+    // Ensure no initial mobile toast covers hero action buttons
+    const seeWorkBtn = page.getByRole("button", { name: /See my work/i });
+    await expect(seeWorkBtn).toBeVisible();
+    await seeWorkBtn.click();
+    await expect(page.locator("#work")).toBeInViewport({ timeout: 5000 });
+
+    // Ensure mobile floating Desk Companion button stays in-viewport and clickable
+    await page.getByRole("button", { name: /Ask Nihar's AI robot companion/i }).click();
+    const mobileChat = page.getByRole("dialog", { name: "Ask about Nihar AI chat" });
+    await expect(mobileChat).toBeVisible();
+    await mobileChat.getByRole("button", { name: "Close chat box" }).click();
+
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     const drawer = page.getByRole("complementary", { name: "Lights off navigation menu" });
     await expect(drawer).toBeVisible();
+    await expect(drawer.getByRole("button", { name: /Achievements/i })).toBeVisible();
     await drawer.getByRole("button", { name: /05\s*Contact/i }).click();
     await expect(page.locator("#contact")).toBeInViewport({ timeout: 5000 });
   });

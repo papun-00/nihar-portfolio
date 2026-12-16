@@ -99,9 +99,26 @@ export default function ContactSection({
       return;
     }
 
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      if (company.trim().length > 0) {
+        setSubmitted(true);
+        setAnnouncement("Message sent successfully.");
+        return;
+      }
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+      const body = encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+      );
+      window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
+      setSubmitted(true);
+      setAnnouncement("Email draft opened.");
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const apiPath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/contact`;
+      const res = await fetch(apiPath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message, company }),

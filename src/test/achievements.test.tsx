@@ -45,6 +45,12 @@ describe("Achievements system", () => {
     expect(screen.getByTestId("count")).toHaveTextContent("2");
     expect(screen.getByText("Shell Access")).toBeInTheDocument();
 
+    const dismissButtons = screen.getAllByRole("button", {
+      name: "Dismiss achievement notification",
+    });
+    fireEvent.click(dismissButtons[dismissButtons.length - 1]);
+    expect(screen.queryByText("Shell Access")).not.toBeInTheDocument();
+
     const stored = JSON.parse(
       localStorage.getItem("nihar_portfolio_achievements_v1") || "[]"
     ) as string[];

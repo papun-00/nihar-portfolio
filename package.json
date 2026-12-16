@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3200",
+    "dev": "next dev -H 0.0.0.0 --port 3200",
     "build": "next build",
+    "build:pages": "node scripts/build-gh-pages.mjs",
     "start": "next start",
-    "start:local": "next start --port 3200",
+    "start:local": "next start -H 0.0.0.0 --port 3200",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",

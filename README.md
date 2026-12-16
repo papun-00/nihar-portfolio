@@ -2,9 +2,10 @@
 
 > **Code. Secure. Build. Repeat.** — An interactive 3D night-desk developer workspace built with **TypeScript**, **JavaScript**, **HTML5**, **CSS3**, **Next.js 16**, **React 19**, **Three.js / React Three Fiber**, **Tailwind CSS v4**, and **GSAP**.
 
+- **Live Website (Phone & Desktop HTTPS):** [https://papun-00.github.io/nihar-portfolio/](https://papun-00.github.io/nihar-portfolio/) (auto-deployed via GitHub Pages)
 - **GitHub Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
-- **Local Live Web Link:** [`http://localhost:3200`](http://localhost:3200) (runs on port `3200` via `npm run dev` or `npm run start:local` to avoid conflicts on port `3000`)
-- **Production Vercel Deployment:** Follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` belong to unrelated owners.
+- **Local Preview (Same Computer):** [`http://localhost:3200`](http://localhost:3200) (runs on `0.0.0.0:3200` via `npm run dev` or `npm run start:local`; on a phone over Wi-Fi use your computer's LAN IP such as `http://10.59.203.179:3200` with macOS Firewall allowing `node`, or open the HTTPS GitHub Pages link above on any network)
+- **Optional Vercel Production Deployment:** Follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` belong to unrelated owners.
 - **Walkthrough Demo Video (LinkedIn-ready):** [docs/media/nihar-portfolio-demo.webm](docs/media/nihar-portfolio-demo.webm)
 
 ---
@@ -83,7 +84,9 @@ Visitors can explore 9 guided camera chapters, interact directly with 3D desk pr
 ```text
 .
 ├── .github/
-│   ├── workflows/ci.yml        # Lint, format, typecheck, unit, build, Playwright E2E
+│   ├── workflows/
+│   │   ├── ci.yml              # Lint, format, typecheck, unit, build, Playwright E2E
+│   │   └── pages.yml           # Automatic GitHub Pages static deployment on main
 │   └── dependabot.yml          # Weekly npm & GitHub Actions dependency updates
 ├── docs/
 │   └── media/                  # Real screenshots (.png) & LinkedIn demo video (.webm)
@@ -92,6 +95,7 @@ Visitors can explore 9 guided camera chapters, interact directly with 3D desk pr
 ├── public/
 │   └── Nihar-Ranjan-Mohapatra-Resume.pdf
 ├── scripts/
+│   ├── build-gh-pages.mjs      # Reproducible static export build for GitHub Pages
 │   └── generate-resume-pdf.mjs # Reproducible PDF résumé generator
 ├── src/
 │   ├── app/
@@ -153,13 +157,14 @@ cp .env.example .env.local
 | `RESEND_API_KEY`          | Optional | Resend API key for forwarding contact form messages via email     |
 | `NEXT_PUBLIC_SITE_URL`    | Optional | Canonical site URL for OpenGraph, `robots.txt`, and `sitemap.xml` |
 
-### 3. Run Locally
+### 3. Run Locally (Desktop & Phone Wi-Fi)
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3200](http://localhost:3200). To serve the production build locally on port `3200`, run `npm run build && npm run start:local`.
+- **Same computer:** Open [http://localhost:3200](http://localhost:3200). To serve the production build locally, run `npm run build && npm run start:local`.
+- **On a phone over the same Wi-Fi:** `localhost` on a phone points to the phone itself, not your computer. Find your Mac LAN IP (`ipconfig getifaddr en0`), run `npm run dev` or `npm run start:local` (binds `0.0.0.0:3200`), ensure macOS Firewall allows incoming connections for Node.js (**System Settings → Network → Firewall**), and open `http://<YOUR_MAC_IP>:3200` on your phone — or open [https://papun-00.github.io/nihar-portfolio/](https://papun-00.github.io/nihar-portfolio/) on any network.
 
 ### 4. Verify & Test
 
@@ -169,6 +174,7 @@ npm run format:check # Prettier check
 npm run typecheck    # Next.js typegen + TypeScript strict check
 npm test             # Vitest unit & component suite
 npm run build        # Production Next.js build
+npm run build:pages  # Static export build for GitHub Pages (./out)
 npm run test:e2e     # Playwright end-to-end suite
 ```
 

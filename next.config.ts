@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const pagesBasePath = isGithubPages ? "/nihar-portfolio" : "";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -50,11 +52,28 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
+  ...(isGithubPages
+    ? {
+        output: "export" as const,
+        basePath: pagesBasePath,
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+        images: {
+          formats: ["image/avif", "image/webp"],
+        },
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }),
   experimental: {
     optimizePackageImports: ["@phosphor-icons/react"],
   },
@@ -66,14 +85,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-    ];
   },
 };
 
