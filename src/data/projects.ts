@@ -47,25 +47,24 @@ export const PROJECTS: ProjectItem[] = [
     href: "https://github.com/papun-00/nihar-portfolio/tree/main/src/components/3d",
   },
   {
-    id: "ai-desk-companion",
-    monoLabel: "02 · AI ASSISTANT · ROUTE API",
-    title: "Claude AI Desk Companion",
+    id: "interactive-desk-companion",
+    monoLabel: "02 · ASSISTANT · ROUTE API",
+    title: "Interactive Desk Companion",
     description:
-      "Pointer-following 3D desk robot assistant powered by /api/chat and the Anthropic Claude Messages API, complete with sliding-window IP rate limiting, strict validation, and offline profile fallback.",
-    summary: "Rate-limited Anthropic Claude chat route in nihar-portfolio",
+      "Pointer-following 3D desk robot assistant powered by Next.js Route Handler /api/chat with built-in portfolio knowledge matching, sliding-window IP rate limiting, and strict input validation.",
+    summary: "Built-in portfolio Q&A assistant & rate-limited API in nihar-portfolio",
     highlights: [
       "IP-based rate limiter (20 req/min) returning standard X-RateLimit headers on 200 and 429",
       "Shared input validation schema rejecting malformed payloads with explicit 400 errors",
-      "Built-in factual offline assistant fallback when ANTHROPIC_API_KEY is not configured",
+      "Self-contained portfolio assistant answering project, language, stack, education, and contact queries",
     ],
-    tags: ["Anthropic Claude", "Next.js API", "TypeScript", "Rate Limiting", "React 19"],
+    tags: ["TypeScript", "Next.js API", "Rate Limiting", "Input Validation", "React 19"],
     accent: "amber",
     stages: {
-      idea: "Let visitors ask natural questions about skills, education, and architecture directly inside the desk",
+      idea: "Let visitors ask natural questions about languages, skills, education, and architecture inside the desk",
       design:
         "Compact floating companion dialog with quick-prompt pills and full keyboard/focus handling",
-      build:
-        "Validated POST /api/chat handler with AbortSignal.timeout and graceful fallback replies",
+      build: "Validated POST /api/chat route powered cleanly by typed portfolio data modules",
       deploy: "Covered by Vitest API route tests and Playwright E2E chat verification",
     },
     linkLabel: "Case Study",

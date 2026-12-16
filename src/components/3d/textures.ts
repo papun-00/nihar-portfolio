@@ -520,7 +520,7 @@ export function createResumeSheetTexture(): THREE.CanvasTexture {
   ctx.fillText("SELECTED WORK", 48, 506);
   const items = [
     "• Interactive 3D Developer Desk (Three.js + R3F)",
-    "• Claude AI Desk Companion (/api/chat)",
+    "• Interactive Desk Companion (/api/chat)",
     "• Monitor Terminal & Retro Arcade (Canvas 2D)",
     "• Hardened Security & Padlock Vault [0802]",
     "• Testing, CI/CD & Lighthouse 100",

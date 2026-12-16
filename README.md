@@ -1,6 +1,6 @@
 # Nihar Ranjan Mohapatra — Interactive 3D Developer Portfolio
 
-> **Code. Secure. Build. Repeat.** — An interactive 3D night-desk developer workspace built with Next.js 16, React Three Fiber, GSAP, Tailwind CSS, and an AI desk companion powered by Anthropic Claude.
+> **Code. Secure. Build. Repeat.** — An interactive 3D night-desk developer workspace built with **TypeScript**, **JavaScript**, **HTML5**, **CSS3**, **Next.js 16**, **React 19**, **Three.js / React Three Fiber**, **Tailwind CSS v4**, and **GSAP**.
 
 - **GitHub Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
 - **Local Live Web Link:** [`http://localhost:3200`](http://localhost:3200) (runs on port `3200` via `npm run dev` or `npm run start:local` to avoid conflicts on port `3000`)
@@ -9,15 +9,33 @@
 
 ---
 
+## About This Project
+
+This portfolio replaces static developer cards with a tactile **interactive 3D night-desk developer studio** engineered from scratch for **Nihar Ranjan Mohapatra** (Full Stack Developer & B.Tech CSE student at Gandhi Engineering College, Bhubaneswar, Odisha, India).
+
+Visitors can explore 9 guided camera chapters, interact directly with 3D desk props (a monitor terminal, a 4-digit padlock vault puzzle, a server rack, a draggable Bloch sphere qubit, a live Konark Chakra clock & Pattachitra art, a Web Audio lo-fi synthesizer, and a 60fps Canvas 2D globe), play a 32-diamond retro mini-game, preview and download the generated résumé PDF, and ask questions using the built-in Interactive Desk Companion.
+
+### Languages & Technologies Built With
+
+| Layer                     | Languages & Tools                                                                                                                                                                             |
+| :------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Core Languages**        | **TypeScript** (strict mode), **JavaScript (ES2022+)**, **HTML5**, **CSS3**, **GLSL / WebGL Shaders**                                                                                         |
+| **Framework & UI**        | **Next.js 16** (App Router, Turbopack, Cache Components), **React 19**, **Tailwind CSS v4**, **Phosphor Icons**                                                                               |
+| **3D, Graphics & Motion** | **Three.js**, **`@react-three/fiber`**, **`@react-three/drei`**, **GSAP + ScrollTrigger**, **Lenis**, **HTML5 Canvas 2D**, **Web Audio API**                                                  |
+| **APIs & Security**       | Next.js Route Handlers (`/api/chat` built-in Desk Companion, `/api/contact` with optional Resend delivery), IP rate limiting, honeypot protection, strict CSP, HSTS & `X-Frame-Options: DENY` |
+| **Testing & CI/CD**       | **Vitest**, **React Testing Library**, **Playwright** E2E, **ESLint**, **Prettier**, **GitHub Actions**, **Dependabot**, **Lighthouse 100/100/100/100**                                       |
+
+---
+
 ## Core Modules in This Repository
 
-| Module                                | Stack                                                      | Repository Link                                                                                                                                |
-| :------------------------------------ | :--------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Interactive 3D Developer Desk**     | Next.js 16, React 19, Three.js, R3F, GSAP, Lenis           | [`src/components/3d`](https://github.com/papun-00/nihar-portfolio/tree/main/src/components/3d)                                                 |
-| **Claude AI Desk Companion**          | Anthropic Claude API, Next.js Route Handler, Rate Limiting | [`src/app/api/chat/route.ts`](https://github.com/papun-00/nihar-portfolio/blob/main/src/app/api/chat/route.ts)                                 |
-| **Monitor Terminal & Retro Arcade**   | TypeScript, HTML5 Canvas 2D, Tailwind CSS v4               | [`src/components/sections/RetroMiniGame.tsx`](https://github.com/papun-00/nihar-portfolio/blob/main/src/components/sections/RetroMiniGame.tsx) |
-| **Hardened Security & Padlock Vault** | CSP, X-Frame-Options, HSTS, Validation, `0802` Padlock     | [`next.config.ts`](https://github.com/papun-00/nihar-portfolio/blob/main/next.config.ts)                                                       |
-| **Testing, CI/CD & Lighthouse 100**   | Vitest, Playwright E2E, GitHub Actions, Dependabot         | [`.github/workflows/ci.yml`](https://github.com/papun-00/nihar-portfolio/blob/main/.github/workflows/ci.yml)                                   |
+| Module                                | Stack                                                  | Repository Link                                                                                                                                |
+| :------------------------------------ | :----------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Interactive 3D Developer Desk**     | Next.js 16, React 19, Three.js, R3F, GSAP, Lenis       | [`src/components/3d`](https://github.com/papun-00/nihar-portfolio/tree/main/src/components/3d)                                                 |
+| **Interactive Desk Companion**        | TypeScript, Next.js Route Handler, Rate Limiting       | [`src/app/api/chat/route.ts`](https://github.com/papun-00/nihar-portfolio/blob/main/src/app/api/chat/route.ts)                                 |
+| **Monitor Terminal & Retro Arcade**   | TypeScript, HTML5 Canvas 2D, Tailwind CSS v4           | [`src/components/sections/RetroMiniGame.tsx`](https://github.com/papun-00/nihar-portfolio/blob/main/src/components/sections/RetroMiniGame.tsx) |
+| **Hardened Security & Padlock Vault** | CSP, X-Frame-Options, HSTS, Validation, `0802` Padlock | [`next.config.ts`](https://github.com/papun-00/nihar-portfolio/blob/main/next.config.ts)                                                       |
+| **Testing, CI/CD & Lighthouse 100**   | Vitest, Playwright E2E, GitHub Actions, Dependabot     | [`.github/workflows/ci.yml`](https://github.com/papun-00/nihar-portfolio/blob/main/.github/workflows/ci.yml)                                   |
 
 ---
 
@@ -27,9 +45,9 @@
 | ----------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
 | ![3D Night Desk Hero](docs/media/01-hero-3d-desk.png) | ![Architecture and Modules](docs/media/02-projects-work.png) | ![Monitor Terminal Easter Egg](docs/media/03-terminal-easter-egg.png) |
 
-| AI Desk Companion (Claude)                                  | Contact & Hologram Globe                                           | Mobile Responsive View                                   |
-| ----------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
-| ![AI Robot Companion](docs/media/04-ai-robot-assistant.png) | ![Contact and Hologram Globe](docs/media/05-contact-and-globe.png) | ![Mobile Responsive View](docs/media/06-mobile-view.png) |
+| Interactive Desk Companion                                          | Contact & Hologram Globe                                           | Mobile Responsive View                                   |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| ![Interactive Desk Companion](docs/media/04-ai-robot-assistant.png) | ![Contact and Hologram Globe](docs/media/05-contact-and-globe.png) | ![Mobile Responsive View](docs/media/06-mobile-view.png) |
 
 ---
 
@@ -41,14 +59,14 @@
   - Full **`prefers-reduced-motion`** support across animations, 3D oscillations, smooth scroll, and custom cursor.
 - **Clickable 3D Props & Easter Eggs:**
   - **Primary VS Code Monitor (`>_ Terminal`):** Interactive shell supporting `help`, `about`, `projects`, `skills`, `contact`, `sudo`, and `clear`.
-  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock the protected security case study slot (`src/data/projects.ts`).
+  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock Card 04 (**Hardened Security & Padlock Vault**).
   - **Server Rack & Docker Whale:** Inspect Git, GitHub, Docker, and AWS tooling.
   - **Draggable Bloch Sphere Qubit:** Interactive 3D quantum state vector inspector (`θ`, `φ`, and basis probabilities).
   - **Konark Chakra Wall Clock & Pattachitra Art:** Live Bhubaneswar IST clock and Odisha heritage showcase.
   - **Lo-Fi Desk Radio:** Zero-dependency Web Audio API Rhodes-style chord synthesizer (off by default).
   - **Hologram Globe:** 60fps Canvas 2D wireframe globe focused on Bhubaneswar (`20.2961° N · 85.8245° E`).
-- **AI Desk Companion (`RobotCompanion`):**
-  - Pointer-following desktop assistant backed by `/api/chat` using the Anthropic Claude Messages API, with graceful offline profile fallback when no API key is configured.
+- **Interactive Desk Companion (`RobotCompanion`):**
+  - Pointer-following desktop assistant backed by `/api/chat` answering questions about project architecture, languages, modules, skills, education, and contact links without external API dependencies.
 - **Portfolio Chapters & Mini-Game:**
   - **Guided Camera Tour** across all 9 chapters (`Desk Overview`, `Work`, `Case Studies`, `Skills Book`, `Retro Mini-Game`, `Résumé PDF`, `Journey`, `Beyond Code`, `Contact`).
   - **Playable Side-Monitor Arcade:** 32-diamond _Code Block Runner_ platformer with keyboard and mobile touch controls.
@@ -57,17 +75,6 @@
 - **Production Security & Reliability:**
   - Strict CSP, `X-Frame-Options: DENY`, `Referrer-Policy`, `X-Content-Type-Options`, `Permissions-Policy`, and HSTS configured in `next.config.ts`.
   - IP-based rate limiting, honeypot spam protection, and shared client/server input validation on `/api/chat` and `/api/contact`.
-
----
-
-## Tech Stack
-
-- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components), React 19, TypeScript (strict mode)
-- **Styling & Animation:** Tailwind CSS v4, GSAP + ScrollTrigger, Lenis, Phosphor Icons
-- **3D & Graphics:** Three.js, `@react-three/fiber`, `@react-three/drei`, HTML5 Canvas 2D, Web Audio API
-- **AI & Backend:** Next.js Route Handlers (`/api/chat`, `/api/contact`), Anthropic Claude API, optional Resend email delivery
-- **Testing & Quality:** Vitest, React Testing Library, Playwright, ESLint, Prettier, Lighthouse (100/100/100/100 Desktop & Mobile)
-- **CI/CD & Hosting:** GitHub Actions, Dependabot, Vercel
 
 ---
 
@@ -89,7 +96,7 @@
 ├── src/
 │   ├── app/
 │   │   ├── api/
-│   │   │   ├── chat/route.ts   # Rate-limited Claude AI companion endpoint
+│   │   │   ├── chat/route.ts   # Rate-limited built-in Desk Companion endpoint
 │   │   │   └── contact/route.ts# Rate-limited & validated contact form endpoint
 │   │   ├── globals.css
 │   │   ├── icon.tsx
@@ -139,14 +146,12 @@ Copy the example environment file and populate secrets locally (never commit `.e
 cp .env.example .env.local
 ```
 
-| Variable                  | Required | Description                                                                                      |
-| ------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| `ANTHROPIC_API_KEY`       | Optional | Claude API key for live AI robot responses (falls back to built-in profile replies when omitted) |
-| `ANTHROPIC_MODEL`         | Optional | Claude model ID (defaults to `claude-sonnet-4-20250514`)                                         |
-| `CONTACT_RECIPIENT_EMAIL` | Optional | Destination email for contact submissions                                                        |
-| `CONTACT_FROM_EMAIL`      | Optional | Sender address when `RESEND_API_KEY` is configured                                               |
-| `RESEND_API_KEY`          | Optional | Resend API key for forwarding contact form messages via email                                    |
-| `NEXT_PUBLIC_SITE_URL`    | Optional | Canonical site URL for OpenGraph, `robots.txt`, and `sitemap.xml`                                |
+| Variable                  | Required | Description                                                       |
+| ------------------------- | -------- | ----------------------------------------------------------------- |
+| `CONTACT_RECIPIENT_EMAIL` | Optional | Destination email for contact submissions                         |
+| `CONTACT_FROM_EMAIL`      | Optional | Sender address when `RESEND_API_KEY` is configured                |
+| `RESEND_API_KEY`          | Optional | Resend API key for forwarding contact form messages via email     |
+| `NEXT_PUBLIC_SITE_URL`    | Optional | Canonical site URL for OpenGraph, `robots.txt`, and `sitemap.xml` |
 
 ### 3. Run Locally
 
@@ -182,7 +187,7 @@ Connecting this GitHub repository to Vercel enables automatic CI/CD deployments:
 2. Click **Add New... → Project** and import **`papun-00/nihar-portfolio`**.
 3. Set a unique **Project Name** (for example `nihar-ranjan-portfolio` or `papun-nihar-portfolio` — `nihar-portfolio.vercel.app` is already taken by another Vercel user).
 4. Keep the detected **Next.js** framework preset (`npm run build`).
-5. Expand **Environment Variables** and add your secrets (`ANTHROPIC_API_KEY`, `CONTACT_RECIPIENT_EMAIL`, and optionally `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`).
+5. Expand **Environment Variables** and add your optional variables (`CONTACT_RECIPIENT_EMAIL`, `RESEND_API_KEY`, `NEXT_PUBLIC_SITE_URL`).
 6. Click **Deploy**.
 
 Alternatively, deploy straight from your terminal in two commands:
