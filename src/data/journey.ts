@@ -30,7 +30,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: "Designing and engineering nihar-portfolio end to end",
     subtitle: "Concept to Production",
     detail:
-      "Built this interactive 3D night-desk workspace combining Next.js 16, React Three Fiber, GSAP camera choreography, Claude AI chat, and strict CSP/rate-limit security.",
+      "Built this interactive 3D night-desk workspace combining TypeScript, Next.js 16, React Three Fiber, GSAP camera choreography, built-in desk assistant, and strict CSP/rate-limit security.",
   },
   {
     id: "craft",

@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 4873 >>
+<< /Length 4869 >>
 stream
 0.02 0.03 0.06 rg
 0 704 612 88 re f
@@ -205,19 +205,19 @@ BT
 /F2 10 Tf
 0.08 0.1 0.15 rg
 1 0 0 1 48 339.5 Tm
-(Claude AI Desk Companion  |  Anthropic Messages API + Rate Limiter) Tj
+(Interactive Desk Companion  |  Next.js Route Handler + Rate Limiter) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 327 Tm
-(Pointer-following 3D robot assistant backed by validated /api/chat route and built-in offline) Tj
+(Pointer-following 3D robot assistant backed by validated /api/chat route and built-in) Tj
 ET
 BT
 /F1 9.3 Tf
 0.24 0.27 0.35 rg
 1 0 0 1 58 314.5 Tm
-(profile fallback.) Tj
+(portfolio knowledge.) Tj
 ET
 BT
 /F2 10 Tf
@@ -302,5 +302,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-5321
+5317
 %%EOF

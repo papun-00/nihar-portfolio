@@ -25,7 +25,7 @@ const SUGGESTED_QUESTIONS = [
 
 /**
  * Floating cursor-following desk robot companion (direct DOM transforms, zero React state per tick).
- * Clicking opens the server-backed Claude API chat assistant about Nihar.
+ * Clicking opens the built-in server-backed portfolio chat assistant about Nihar.
  */
 export default function RobotCompanion({
   reducedMotion,
@@ -213,7 +213,7 @@ export default function RobotCompanion({
               <div>
                 <p className="text-xs font-bold">Desk Companion</p>
                 <p className="font-mono text-[10px] text-[var(--text-muted)]">
-                  Ask about Nihar · Claude API
+                  Ask about Nihar · Desk Assistant
                 </p>
               </div>
             </div>

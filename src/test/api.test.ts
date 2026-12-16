@@ -6,7 +6,6 @@ import { checkRateLimit, resetRateLimitStore } from "@/lib/rateLimit";
 describe("rateLimit and API routes", () => {
   beforeEach(() => {
     resetRateLimitStore();
-    delete process.env.ANTHROPIC_API_KEY;
     delete process.env.RESEND_API_KEY;
   });
 
@@ -22,7 +21,7 @@ describe("rateLimit and API routes", () => {
     expect(reset.allowed).toBe(true);
   });
 
-  it("validates chat payloads and returns offline reply when key is absent", async () => {
+  it("validates chat payloads, answers project/language queries, and rate limits bursts", async () => {
     const malformedReq = new Request("http://localhost/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.10" },
@@ -52,7 +51,20 @@ describe("rateLimit and API routes", () => {
     expect(json.reply).toContain("Interactive 3D Developer Desk");
     expect(json.reply).toContain("github.com/papun-00/nihar-portfolio");
 
-    for (let i = 0; i < 18; i++) {
+    const langReq = new Request("http://localhost/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.1" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: "Which languages built this repo?" }],
+      }),
+    });
+    const langRes = await chatPost(langReq);
+    expect(langRes.status).toBe(200);
+    const langJson = (await langRes.json()) as { reply: string; source: string };
+    expect(langJson.reply).toContain("TypeScript");
+    expect(langJson.reply).toContain("Three.js");
+
+    for (let i = 0; i < 17; i++) {
       const burstReq = new Request("http://localhost/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.1" },

@@ -55,7 +55,7 @@ export const EDUCATION_SUMMARY = {
     },
     {
       label: "Interactive 3D Portfolio Craft",
-      detail: "Built this Next.js 16, React Three Fiber, Claude AI & Playwright-tested portfolio",
+      detail: "Built this Next.js 16, TypeScript, Three.js & Playwright-tested portfolio",
     },
     {
       label: "Cloud, Security & Beyond",

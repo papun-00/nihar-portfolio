@@ -133,8 +133,8 @@ const projects = [
     desc: "Lazy-loaded WebGL night desk with dynamic time lighting, pull-cord toggle, clickable props, and Lite 2D mode.",
   },
   {
-    name: "Claude AI Desk Companion  |  Anthropic Messages API + Rate Limiter",
-    desc: "Pointer-following 3D robot assistant backed by validated /api/chat route and built-in offline profile fallback.",
+    name: "Interactive Desk Companion  |  Next.js Route Handler + Rate Limiter",
+    desc: "Pointer-following 3D robot assistant backed by validated /api/chat route and built-in portfolio knowledge.",
   },
   {
     name: "Monitor Terminal & Retro Arcade  |  TypeScript + Canvas 2D",

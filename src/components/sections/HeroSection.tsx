@@ -86,8 +86,8 @@ export default function HeroSection({
 
           {/* Languages & Core Project Data */}
           <p className="mt-3 text-base sm:text-lg font-medium leading-snug text-[var(--text-main)]/90">
-            Full Stack Developer building web, SaaS, and WebGL projects with TypeScript, JavaScript,
-            Next.js, NestJS, PostgreSQL, and Docker.
+            Full Stack Developer crafting interactive 3D web experiences with TypeScript,
+            JavaScript, HTML5, CSS3, Next.js 16, React 19, Three.js, Tailwind CSS v4, and GSAP.
           </p>
 
           <dl className="mt-4 grid gap-1.5 rounded-xl border border-[var(--surface-glass-border)] bg-[var(--surface-pill)] px-3.5 py-3 text-xs backdrop-blur-md">
@@ -103,8 +103,8 @@ export default function HeroSection({
 
           {/* Short Bio */}
           <p className="mt-3.5 max-w-lg text-sm leading-relaxed text-[var(--text-muted)]">
-            B.Tech CSE student at Gandhi Engineering College turning ideas into deployed products
-            with clean APIs, security-first auth, and responsive interfaces.
+            B.Tech CSE student at Gandhi Engineering College building accessible interfaces,
+            hardened APIs, and interactive WebGL workspaces from concept to CI-verified deployment.
           </p>
 
           {/* CTAs */}
