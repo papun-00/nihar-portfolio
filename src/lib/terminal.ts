@@ -25,7 +25,7 @@ export const QUICK_TERMINAL_COMMANDS = [
  */
 export function evaluateTerminalCommand(
   rawInput: string,
-  options: { cyfenUnlocked: boolean }
+  options: { vaultUnlocked: boolean }
 ): TerminalCommandResult {
   const trimmed = rawInput.trim();
   const cmd = trimmed.toLowerCase();
@@ -49,8 +49,7 @@ export function evaluateTerminalCommand(
     });
   } else if (cmd === "projects") {
     PROJECTS.forEach((p) => {
-      const suffix =
-        p.id === "cyfen-labs" && !options.cyfenUnlocked ? " [LOCKED — crack 4-digit PIN]" : "";
+      const suffix = p.locked && !options.vaultUnlocked ? " [LOCKED — crack 4-digit PIN]" : "";
       entries.push({
         kind: "out",
         text: `• ${p.title} (${p.monoLabel})${suffix}`,
@@ -71,7 +70,7 @@ export function evaluateTerminalCommand(
   } else if (cmd === "sudo" || cmd.startsWith("sudo ")) {
     entries.push({
       kind: "accent",
-      text: "[sudo] access denied — nice try! Security hint for Cyfen Labs padlock: 0 + Nihar's B.Tech CGPA without the dot (0802).",
+      text: "[sudo] access denied — nice try! Security hint for the 4-digit padlock: 0 + Nihar's B.Tech CGPA without the dot (0802).",
     });
   } else {
     entries.push({

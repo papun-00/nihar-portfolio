@@ -7,7 +7,7 @@ import { evaluateTerminalCommand, QUICK_TERMINAL_COMMANDS } from "@/lib/terminal
 interface MonitorTerminalProps {
   open: boolean;
   onClose: () => void;
-  cyfenUnlocked: boolean;
+  vaultUnlocked: boolean;
   onCommandRun: () => void;
   reducedMotion?: boolean;
 }
@@ -21,7 +21,7 @@ interface LogLine {
 export default function MonitorTerminal({
   open,
   onClose,
-  cyfenUnlocked,
+  vaultUnlocked,
   onCommandRun,
   reducedMotion = false,
 }: MonitorTerminalProps) {
@@ -55,7 +55,7 @@ export default function MonitorTerminal({
   }, [lines, reducedMotion]);
 
   const execute = (raw: string) => {
-    const result = evaluateTerminalCommand(raw, { cyfenUnlocked });
+    const result = evaluateTerminalCommand(raw, { vaultUnlocked });
     if (result.action === "noop") return;
 
     onCommandRun();

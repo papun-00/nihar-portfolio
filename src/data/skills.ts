@@ -9,13 +9,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       "Full Stack Development",
       "TypeScript & React",
-      "Next.js & NestJS",
-      "Rust (Dioxus / Axum)",
+      "Next.js & Node.js",
+      "HTML5, CSS3 & Tailwind CSS",
     ],
   },
   {
     category: "Tools & Data",
-    items: ["Git & GitHub", "Docker", "PostgreSQL & Prisma", "Redis / BullMQ"],
+    items: ["Git & GitHub", "Docker", "PostgreSQL & REST APIs", "CI/CD Pipelines"],
   },
   {
     category: "Core CS",
@@ -43,7 +43,7 @@ export const EDUCATION_SUMMARY = {
   cgpa: "CGPA 8.02",
   diploma: "Diploma in Engineering — BIT Polytechnic",
   overview:
-    "Computer Science & Engineering student at Gandhi Engineering College and Trainee System Engineer Intern at Cyfen Labs Private Limited, building full stack TypeScript/Next.js, Rust WASM, and security-first web applications.",
+    "Computer Science & Engineering student at Gandhi Engineering College focused on full stack TypeScript/Next.js applications, cloud fundamentals, and security-first web architecture.",
   miniTimeline: [
     {
       label: "BIT Polytechnic",
@@ -54,12 +54,12 @@ export const EDUCATION_SUMMARY = {
       detail: "Computer Science & Engineering (CGPA 8.02) — DSA, software engineering & cloud",
     },
     {
-      label: "Deployed Web & SaaS Builds",
-      detail: "Nexovate Media (live studio), Alashore Marine Exports (Rust), and Nexora Platform",
+      label: "Full Stack Web & Interactive UI",
+      detail: "Building responsive Next.js, TypeScript, and 3D Three.js web experiences",
     },
     {
-      label: "Cyfen Labs & Beyond",
-      detail: "Trainee System Engineer Intern at Cyfen Labs, 3D web craft, AI & Quantum Computing",
+      label: "Cloud, Security & Beyond",
+      detail: "Exploring Docker, AWS, defensive cybersecurity, AI & Quantum Computing",
     },
   ],
 };

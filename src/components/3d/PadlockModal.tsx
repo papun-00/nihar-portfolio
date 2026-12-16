@@ -52,7 +52,7 @@ export default function PadlockModal({ open, onClose, onUnlocked }: PadlockModal
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Cyfen Labs 4-digit padlock puzzle"
+      aria-label="Protected case study 4-digit padlock puzzle"
       className="fixed inset-0 z-[85] flex items-center justify-center bg-[#02050e]/82 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -76,9 +76,9 @@ export default function PadlockModal({ open, onClose, onUnlocked }: PadlockModal
             </span>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent-blue)]">
-                04 · SECURITY · INTERNSHIP
+                04 · LOCKED · SECURITY SHOWCASE
               </p>
-              <h3 className="text-lg font-bold">Unlock Cyfen Labs</h3>
+              <h3 className="text-lg font-bold">Unlock Protected Case Study</h3>
             </div>
           </div>
           <button
@@ -92,7 +92,7 @@ export default function PadlockModal({ open, onClose, onUnlocked }: PadlockModal
         </div>
 
         <p className="mt-4 text-xs sm:text-sm text-[var(--text-muted)]">
-          Enter the 4-digit security code to inspect the Cyfen Labs case study.
+          Enter the 4-digit security code to inspect the locked case study slot.
         </p>
 
         <form onSubmit={handleCheck} className="mt-5">
@@ -147,7 +147,7 @@ export default function PadlockModal({ open, onClose, onUnlocked }: PadlockModal
 
           {justUnlocked && (
             <p className="mt-3 font-mono text-xs font-semibold text-[var(--status-green)]">
-              Access granted! Unlocking Cyfen Labs...
+              Access granted! Unlocking case study...
             </p>
           )}
 

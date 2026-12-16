@@ -114,11 +114,8 @@ y -= 6;
 // Skills
 addSectionHeader("Technical Skills & Interests");
 const skillRows = [
-  [
-    "Development:",
-    "Full Stack Development, TypeScript, React, Next.js, NestJS, Rust (Dioxus / Axum)",
-  ],
-  ["Tools & Cloud:", "Git, GitHub, Docker, PostgreSQL, Prisma, Redis, AWS, Cloud Infrastructure"],
+  ["Development:", "Full Stack Development, TypeScript, React, Next.js, Node.js, Tailwind CSS"],
+  ["Tools & Cloud:", "Git, GitHub, Docker, PostgreSQL, REST APIs, AWS, Cloud Infrastructure"],
   ["Core CS:", "Data Structures & Algorithms, Software Engineering, OWASP Security"],
   ["Emerging & Focus:", "AI, Machine Learning, Cybersecurity, UI/UX, WebGL, Quantum Computing"],
 ];
@@ -132,24 +129,24 @@ for (const [label, value] of skillRows) {
 addSectionHeader("Selected Projects");
 const projects = [
   {
-    name: "Nexovate Media  |  Branding Studio Web (Live on GitHub Pages)",
-    desc: "Modular, CSP and Trusted Types hardened studio web app with 14 panels, ROI estimator, and EN/HI/OR i18n.",
+    name: "Full Stack Web Application  |  Sample Project Placeholder",
+    desc: "Customizable project entry highlighting Next.js architecture, TypeScript API routes, and responsive UI craft.",
   },
   {
-    name: "Alashore Marine Exports  |  Rust Dioxus 0.6 WASM + Axum 0.7 API",
-    desc: "Three-crate full-stack Rust web application with IBM Carbon styling, OWASP middleware, and 43 tests.",
+    name: "Responsive Frontend Showcase  |  Sample Project Placeholder",
+    desc: "Customizable project entry focusing on design systems, accessibility, and Core Web Vitals optimization.",
   },
   {
-    name: "Nexora Workflow Platform  |  Full Stack SaaS (Next.js 15 + NestJS 11)",
-    desc: "Multi-tenant workflow hub with PostgreSQL RLS, Prisma, Socket.IO, BullMQ rules, and Argon2id auth.",
+    name: "API & Cloud Service Pipeline  |  Sample Project Placeholder",
+    desc: "Customizable project entry showcasing backend REST design, PostgreSQL data models, Docker, and CI/CD.",
   },
   {
-    name: "Cyfen Labs Private Limited  |  Trainee System Engineer Intern",
-    desc: "Applied OWASP security controls, defensive web tooling, and hardened containerized application architectures.",
+    name: "Featured Security Case Study  |  Sample Protected Slot",
+    desc: "Customizable case study covering OWASP controls, CSP security headers, input validation, and rate limiting.",
   },
   {
-    name: "NR Cyber Defense Portfolio  |  Interactive AppSec Suite (React 19)",
-    desc: "Browser security lab featuring WAF injection sandbox, header/TLS auditor, WebCrypto SHA-256, and entropy lab.",
+    name: "Developer Tooling & Automation  |  Sample Project Placeholder",
+    desc: "Customizable project entry highlighting CLI utilities, workflow automation, and automated Vitest/Playwright testing.",
   },
 ];
 

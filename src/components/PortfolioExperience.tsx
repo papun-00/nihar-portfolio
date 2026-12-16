@@ -38,7 +38,7 @@ const PadlockModal = dynamic(() => import("./3d/PadlockModal"), { ssr: false });
 const RobotCompanion = dynamic(() => import("./3d/RobotCompanion"), { ssr: false });
 import BeyondCodeSection from "./sections/BeyondCodeSection";
 
-const CYFEN_UNLOCKED_KEY = "nihar_cyfen_unlocked_v1";
+const VAULT_UNLOCKED_KEY = "nihar_vault_unlocked_v1";
 
 function detectLowEndDevice(): boolean {
   if (typeof window === "undefined") return false;
@@ -95,7 +95,7 @@ function PortfolioShell() {
   const [odishaKind, setOdishaKind] = useState<"konark" | "pattachitra" | null>(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [padlockOpen, setPadlockOpen] = useState(false);
-  const [cyfenUnlocked, setCyfenUnlocked] = useState(false);
+  const [vaultUnlocked, setVaultUnlocked] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
 
   const { playing: radioPlaying, toggle: toggleRadioRaw } = useLoFiRadio(() =>
@@ -112,7 +112,7 @@ function PortfolioShell() {
     document.documentElement.dataset.theme = isLightTheme ? "light" : "dark";
   }, [isLightTheme]);
 
-  // Detect local time lighting, persisted Cyfen padlock, and lazy-load 3D scene after initial paint
+  // Detect local time lighting, persisted vault padlock, and lazy-load 3D scene after initial paint
   useEffect(() => {
     let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
     let detachListeners: (() => void) | null = null;
@@ -120,8 +120,8 @@ function PortfolioShell() {
     const rafId = requestAnimationFrame(() => {
       setAutoPhase(getLocalLightingPhase());
       try {
-        if (localStorage.getItem(CYFEN_UNLOCKED_KEY) === "1") {
-          setCyfenUnlocked(true);
+        if (localStorage.getItem(VAULT_UNLOCKED_KEY) === "1") {
+          setVaultUnlocked(true);
         }
       } catch {
         // Ignore storage errors
@@ -601,7 +601,7 @@ function PortfolioShell() {
         />
         <WorkSection
           reducedMotion={reducedMotion}
-          cyfenUnlocked={cyfenUnlocked}
+          vaultUnlocked={vaultUnlocked}
           onOpenPadlock={() => setPadlockOpen(true)}
         />
         <div className="pointer-events-auto">
@@ -631,7 +631,7 @@ function PortfolioShell() {
       <MonitorTerminal
         open={terminalOpen}
         onClose={() => setTerminalOpen(false)}
-        cyfenUnlocked={cyfenUnlocked}
+        vaultUnlocked={vaultUnlocked}
         onCommandRun={() => unlock("terminal_hacker")}
         reducedMotion={reducedMotion}
       />
@@ -639,9 +639,9 @@ function PortfolioShell() {
         open={padlockOpen}
         onClose={() => setPadlockOpen(false)}
         onUnlocked={() => {
-          setCyfenUnlocked(true);
+          setVaultUnlocked(true);
           try {
-            localStorage.setItem(CYFEN_UNLOCKED_KEY, "1");
+            localStorage.setItem(VAULT_UNLOCKED_KEY, "1");
           } catch {
             // Ignore storage errors
           }

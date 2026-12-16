@@ -35,7 +35,6 @@ export const metadata: Metadata = {
     "Next.js Developer",
     "Three.js Portfolio",
     "Bhubaneswar India",
-    "Cyfen Labs",
     "AI",
     "Cybersecurity",
     "Quantum Computing",

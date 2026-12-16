@@ -721,9 +721,9 @@ export function CozyAccessories({ reducedMotion }: { reducedMotion: boolean }) {
   const plantGroupRef = useRef<THREE.Group>(null);
 
   const stickyNotes = useMemo(() => {
-    const t1 = createStickyNoteTexture("#f6d258", "CYFEN PIN:", "• 0 + CGPA", "• (no dot!)");
+    const t1 = createStickyNoteTexture("#f6d258", "VAULT PIN:", "• 0 + CGPA", "• (no dot!)");
     const t2 = createStickyNoteTexture("#f5a54a", "STACK:", "• Next + R3F", "• GSAP + Lenis");
-    const t3 = createStickyNoteTexture("#eb6760", "NEXT:", "• Cyfen Labs", "• Quantum notes");
+    const t3 = createStickyNoteTexture("#eb6760", "NEXT:", "• Security lab", "• Quantum notes");
     return [t1, t2, t3];
   }, []);
 
