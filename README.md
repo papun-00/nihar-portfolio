@@ -10,25 +10,13 @@
 
 ## Screenshots & Media
 
-| 3D Night Desk Hero                                    | Real Projects & Padlock                                  | Terminal Easter Egg                                                   |
+| 3D Night Desk Hero                                    | Work & Case Study Placeholders                           | Terminal Easter Egg                                                   |
 | ----------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
 | ![3D Night Desk Hero](docs/media/01-hero-3d-desk.png) | ![Projects and Padlock](docs/media/02-projects-work.png) | ![Monitor Terminal Easter Egg](docs/media/03-terminal-easter-egg.png) |
 
 | AI Desk Companion (Claude)                                  | Contact & Hologram Globe                                           | Mobile Responsive View                                   |
 | ----------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
 | ![AI Robot Companion](docs/media/04-ai-robot-assistant.png) | ![Contact and Hologram Globe](docs/media/05-contact-and-globe.png) | ![Mobile Responsive View](docs/media/06-mobile-view.png) |
-
----
-
-## Featured Projects (Verified from `papun-00` Repositories)
-
-| Project                              | Stack                                                                 | Links                                                                                                          |
-| ------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Nexovate Media** (Branding Studio) | HTML5, CSS3, ES6 Modules, Canvas 2D, EN/HI/OR i18n, CSP/Trusted Types | [Live Demo](https://papun-00.github.io/Nexovate-Media/) · [GitHub](https://github.com/papun-00/Nexovate-Media) |
-| **Alashore Marine Exports**          | Rust, Dioxus 0.6 (WASM), Axum 0.7, Tailwind CSS, IBM Carbon, OWASP    | [GitHub](https://github.com/papun-00/alashore-marine-exports)                                                  |
-| **Nexora Workflow Platform**         | Next.js 15, NestJS 11, TypeScript, PostgreSQL RLS, Prisma, BullMQ     | [GitHub](https://github.com/papun-00/nexora-workflow-platform)                                                 |
-| **Cyfen Labs Private Limited**       | Trainee System Engineer Intern — OWASP & security engineering         | Unlocked in-app via `0802` padlock                                                                             |
-| **NR Cyber Defense Portfolio**       | React 19, Vite 8, Tailwind CSS v4, WebCrypto API, WAF Sandbox         | [GitHub](https://github.com/papun-00/nr-portfolio)                                                             |
 
 ---
 
@@ -40,7 +28,7 @@
   - Full **`prefers-reduced-motion`** support across animations, 3D oscillations, smooth scroll, and custom cursor.
 - **Clickable 3D Props & Easter Eggs:**
   - **Primary VS Code Monitor (`>_ Terminal`):** Interactive shell supporting `help`, `about`, `projects`, `skills`, `contact`, `sudo`, and `clear`.
-  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock the **Cyfen Labs** security internship case study.
+  - **4-Digit Padlock Puzzle:** Crack the code (`0802` — `0` + B.Tech CGPA digits) to unlock the protected security case study slot (`src/data/projects.ts`).
   - **Server Rack & Docker Whale:** Inspect Git, GitHub, Docker, and AWS tooling.
   - **Draggable Bloch Sphere Qubit:** Interactive 3D quantum state vector inspector (`θ`, `φ`, and basis probabilities).
   - **Konark Chakra Wall Clock & Pattachitra Art:** Live Bhubaneswar IST clock and Odisha heritage showcase.
