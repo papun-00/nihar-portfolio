@@ -126,27 +126,27 @@ for (const [label, value] of skillRows) {
 }
 
 // Projects
-addSectionHeader("Selected Projects");
+addSectionHeader("Featured Portfolio Modules (nihar-portfolio)");
 const projects = [
   {
-    name: "Full Stack Web Application  |  Sample Project Placeholder",
-    desc: "Customizable project entry highlighting Next.js architecture, TypeScript API routes, and responsive UI craft.",
+    name: "Interactive 3D Developer Desk  |  Next.js 16 + Three.js / R3F",
+    desc: "Lazy-loaded WebGL night desk with dynamic time lighting, pull-cord toggle, clickable props, and Lite 2D mode.",
   },
   {
-    name: "Responsive Frontend Showcase  |  Sample Project Placeholder",
-    desc: "Customizable project entry focusing on design systems, accessibility, and Core Web Vitals optimization.",
+    name: "Claude AI Desk Companion  |  Anthropic Messages API + Rate Limiter",
+    desc: "Pointer-following 3D robot assistant backed by validated /api/chat route and built-in offline profile fallback.",
   },
   {
-    name: "API & Cloud Service Pipeline  |  Sample Project Placeholder",
-    desc: "Customizable project entry showcasing backend REST design, PostgreSQL data models, Docker, and CI/CD.",
+    name: "Monitor Terminal & Retro Arcade  |  TypeScript + Canvas 2D",
+    desc: "Interactive CLI easter egg shell and 32-diamond Code Block Runner platformer with achievement toasts.",
   },
   {
-    name: "Featured Security Case Study  |  Sample Protected Slot",
-    desc: "Customizable case study covering OWASP controls, CSP security headers, input validation, and rate limiting.",
+    name: "Hardened Security & Padlock Vault  |  CSP, HSTS & Input Validation",
+    desc: "Strict HTTP security headers in next.config.ts, honeypot contact protection, and 0802 padlock challenge.",
   },
   {
-    name: "Developer Tooling & Automation  |  Sample Project Placeholder",
-    desc: "Customizable project entry highlighting CLI utilities, workflow automation, and automated Vitest/Playwright testing.",
+    name: "Automated Testing, CI/CD & Lighthouse 100  |  Vitest + Playwright",
+    desc: "Unit, component, E2E browser tests, GitHub Actions CI, Dependabot, and 100/100/100/100 Lighthouse scores.",
   },
 ];
 

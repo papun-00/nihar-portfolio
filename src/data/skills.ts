@@ -54,8 +54,8 @@ export const EDUCATION_SUMMARY = {
       detail: "Computer Science & Engineering (CGPA 8.02) — DSA, software engineering & cloud",
     },
     {
-      label: "Full Stack Web & Interactive UI",
-      detail: "Building responsive Next.js, TypeScript, and 3D Three.js web experiences",
+      label: "Interactive 3D Portfolio Craft",
+      detail: "Built this Next.js 16, React Three Fiber, Claude AI & Playwright-tested portfolio",
     },
     {
       label: "Cloud, Security & Beyond",

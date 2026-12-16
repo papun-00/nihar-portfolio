@@ -3,16 +3,29 @@
 > **Code. Secure. Build. Repeat.** — An interactive 3D night-desk developer workspace built with Next.js 16, React Three Fiber, GSAP, Tailwind CSS, and an AI desk companion powered by Anthropic Claude.
 
 - **GitHub Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
-- **Live Deployment:** Pending your Vercel connection (follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` are already claimed by unrelated owners).
+- **Local Live Web Link:** [`http://localhost:3200`](http://localhost:3200) (runs on port `3200` via `npm run dev` or `npm run start:local` to avoid conflicts on port `3000`)
+- **Production Vercel Deployment:** Follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` belong to unrelated owners.
 - **Walkthrough Demo Video (LinkedIn-ready):** [docs/media/nihar-portfolio-demo.webm](docs/media/nihar-portfolio-demo.webm)
+
+---
+
+## Core Modules in This Repository
+
+| Module                                | Stack                                                      | Repository Link                                                                                                                                |
+| :------------------------------------ | :--------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Interactive 3D Developer Desk**     | Next.js 16, React 19, Three.js, R3F, GSAP, Lenis           | [`src/components/3d`](https://github.com/papun-00/nihar-portfolio/tree/main/src/components/3d)                                                 |
+| **Claude AI Desk Companion**          | Anthropic Claude API, Next.js Route Handler, Rate Limiting | [`src/app/api/chat/route.ts`](https://github.com/papun-00/nihar-portfolio/blob/main/src/app/api/chat/route.ts)                                 |
+| **Monitor Terminal & Retro Arcade**   | TypeScript, HTML5 Canvas 2D, Tailwind CSS v4               | [`src/components/sections/RetroMiniGame.tsx`](https://github.com/papun-00/nihar-portfolio/blob/main/src/components/sections/RetroMiniGame.tsx) |
+| **Hardened Security & Padlock Vault** | CSP, X-Frame-Options, HSTS, Validation, `0802` Padlock     | [`next.config.ts`](https://github.com/papun-00/nihar-portfolio/blob/main/next.config.ts)                                                       |
+| **Testing, CI/CD & Lighthouse 100**   | Vitest, Playwright E2E, GitHub Actions, Dependabot         | [`.github/workflows/ci.yml`](https://github.com/papun-00/nihar-portfolio/blob/main/.github/workflows/ci.yml)                                   |
 
 ---
 
 ## Screenshots & Media
 
-| 3D Night Desk Hero                                    | Work & Case Study Placeholders                           | Terminal Easter Egg                                                   |
-| ----------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
-| ![3D Night Desk Hero](docs/media/01-hero-3d-desk.png) | ![Projects and Padlock](docs/media/02-projects-work.png) | ![Monitor Terminal Easter Egg](docs/media/03-terminal-easter-egg.png) |
+| 3D Night Desk Hero                                    | Architecture & Modules                                       | Terminal Easter Egg                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------- |
+| ![3D Night Desk Hero](docs/media/01-hero-3d-desk.png) | ![Architecture and Modules](docs/media/02-projects-work.png) | ![Monitor Terminal Easter Egg](docs/media/03-terminal-easter-egg.png) |
 
 | AI Desk Companion (Claude)                                  | Contact & Hologram Globe                                           | Mobile Responsive View                                   |
 | ----------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
@@ -141,7 +154,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3200](http://localhost:3200). To serve the production build locally on port `3200`, run `npm run build && npm run start:local`.
 
 ### 4. Verify & Test
 

@@ -90,7 +90,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: "cipher_cracker",
     title: "Cipher Cracker",
-    description: "Cracked the 4-digit padlock to unlock the protected case study.",
+    description: "Cracked the 4-digit padlock to unlock the Hardened Security & Padlock Vault.",
   },
   {
     id: "terminal_hacker",

@@ -27,18 +27,18 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
     id: "projects",
     marker: "Full Stack",
-    title: "Building full stack web applications end to end",
-    subtitle: "Concept to Deployment",
+    title: "Designing and engineering nihar-portfolio end to end",
+    subtitle: "Concept to Production",
     detail:
-      "Practicing responsive UI systems, backend API design, automated testing, and containerized deployments across Next.js and Node.js.",
+      "Built this interactive 3D night-desk workspace combining Next.js 16, React Three Fiber, GSAP camera choreography, Claude AI chat, and strict CSP/rate-limit security.",
   },
   {
     id: "craft",
-    marker: "Security & Craft",
-    title: "Hardening web systems & crafting the 3D desk portfolio",
-    subtitle: "Security & Spatial Web",
+    marker: "Quality & CI",
+    title: "Automated testing, security hardening & performance optimization",
+    subtitle: "Verification & Craft",
     detail:
-      "Focusing on OWASP security headers, rate limiting, accessible interfaces, and interactive 3D web experiences powered by React Three Fiber.",
+      "Added Vitest unit tests, Playwright E2E coverage, GitHub Actions CI, and mobile Lite 2D tuning to hit 100/100/100/100 Lighthouse scores.",
   },
   {
     id: "next",

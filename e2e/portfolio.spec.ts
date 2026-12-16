@@ -2,14 +2,22 @@ import fs from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test.describe("Portfolio E2E suite", () => {
-  test("loads without console or page errors and includes security headers", async ({ page }) => {
+  test("loads without console, page, or HTTP errors and includes security headers", async ({
+    page,
+  }) => {
     const pageErrors: string[] = [];
     const consoleErrors: string[] = [];
+    const httpErrors: string[] = [];
 
     page.on("pageerror", (err) => pageErrors.push(err.message));
     page.on("console", (msg) => {
       if (msg.type() === "error") {
         consoleErrors.push(msg.text());
+      }
+    });
+    page.on("response", (res) => {
+      if (res.status() >= 400) {
+        httpErrors.push(`${res.status()} ${res.url()}`);
       }
     });
 
@@ -25,9 +33,14 @@ test.describe("Portfolio E2E suite", () => {
     await expect(
       page.getByRole("heading", { name: /Projects I built end to end\./i })
     ).toBeVisible();
+    await expect(page.getByRole("link", { name: /GitHub/i }).first()).toHaveAttribute(
+      "href",
+      /github\.com\/papun-00\/nihar-portfolio/
+    );
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+    expect(httpErrors).toEqual([]);
   });
 
   test("navigation menu links and guided tour work", async ({ page }) => {
@@ -91,7 +104,7 @@ test.describe("Portfolio E2E suite", () => {
     }
   });
 
-  test("AI robot companion chat and padlock easter eggs work", async ({ page }) => {
+  test("AI robot companion chat and padlock error/unlock easter eggs work", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
 
     await page.getByRole("button", { name: /Ask Nihar's AI robot companion/i }).click();
@@ -99,7 +112,7 @@ test.describe("Portfolio E2E suite", () => {
     await expect(chatDialog).toBeVisible();
 
     await chatDialog.getByRole("button", { name: "What projects has Nihar built?" }).click();
-    await expect(chatDialog.getByText(/Full Stack Web Application/i)).toBeVisible({
+    await expect(chatDialog.getByText(/Interactive 3D Developer Desk/i)).toBeVisible({
       timeout: 10_000,
     });
     await chatDialog.getByRole("button", { name: "Close chat box" }).click();
@@ -108,6 +121,8 @@ test.describe("Portfolio E2E suite", () => {
     const padlock = page.getByRole("dialog", {
       name: "Protected case study 4-digit padlock puzzle",
     });
+    await padlock.getByRole("button", { name: "Unlock" }).click();
+    await expect(padlock.getByRole("alert")).toHaveText(/Incorrect PIN/i);
     await padlock.getByRole("textbox", { name: "Digit 2" }).fill("8");
     await padlock.getByRole("textbox", { name: "Digit 4" }).fill("2");
     await padlock.getByRole("button", { name: "Unlock" }).click();

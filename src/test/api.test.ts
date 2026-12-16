@@ -23,6 +23,13 @@ describe("rateLimit and API routes", () => {
   });
 
   it("validates chat payloads and returns offline reply when key is absent", async () => {
+    const malformedReq = new Request("http://localhost/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.10" },
+      body: "{not-valid-json",
+    });
+    expect((await chatPost(malformedReq)).status).toBe(400);
+
     const badReq = new Request("http://localhost/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.1" },
@@ -42,10 +49,37 @@ describe("rateLimit and API routes", () => {
     expect(okRes.status).toBe(200);
     const json = (await okRes.json()) as { reply: string; source: string };
     expect(json.source).toBe("local-profile");
-    expect(json.reply).toContain("Full Stack Web Application");
+    expect(json.reply).toContain("Interactive 3D Developer Desk");
+    expect(json.reply).toContain("github.com/papun-00/nihar-portfolio");
+
+    for (let i = 0; i < 18; i++) {
+      const burstReq = new Request("http://localhost/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.1" },
+        body: JSON.stringify({
+          messages: [{ role: "user", content: "Hi" }],
+        }),
+      });
+      expect((await chatPost(burstReq)).status).toBe(200);
+    }
+
+    const rateLimitedChat = new Request("http://localhost/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.1" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content: "One too many" }],
+      }),
+    });
+    expect((await chatPost(rateLimitedChat)).status).toBe(429);
   });
 
-  it("validates contact payloads, handles honeypot, and rate limits bursts", async () => {
+  it("rejects malformed JSON and validates contact payloads, honeypot, and rate limits", async () => {
+    const malformedContact = new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.11" },
+      body: "{bad-json",
+    });
+    expect((await contactPost(malformedContact)).status).toBe(400);
     const invalidReq = new Request("http://localhost/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-forwarded-for": "10.0.0.2" },

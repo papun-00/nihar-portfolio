@@ -12,5 +12,5 @@ export function getSiteUrl(): string {
   const previewHost = process.env.VERCEL_URL?.trim();
   if (previewHost) return `https://${previewHost}`;
 
-  return "http://localhost:3000";
+  return "http://localhost:3200";
 }
