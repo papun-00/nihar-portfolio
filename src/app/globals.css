@@ -1,26 +1,293 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="light"] {
+  --bg-void: #f2f5fb;
+  --bg-elevated: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --surface-glass-top: rgba(255, 255, 255, 0.96);
+  --surface-glass-border: rgba(15, 23, 42, 0.12);
+  --surface-glass-shadow: rgba(15, 23, 42, 0.1);
+  --surface-card-inner: rgba(235, 240, 248, 0.85);
+  --surface-pill: rgba(255, 255, 255, 0.86);
+  --surface-tag: rgba(15, 23, 42, 0.05);
+  --text-main: #0c1324;
+  --text-muted: #475569;
+  --accent-amber: #f5a54a;
+  --accent-amber-ink: #b45309;
+  --accent-blue: #2563eb;
+  --status-green: #15803d;
+  --text-error: #b91c1c;
+  --input-bg: rgba(255, 255, 255, 0.92);
+  --input-border: rgba(15, 23, 42, 0.2);
+  --scrim-hero: linear-gradient(
+    to right,
+    rgba(242, 245, 251, 0.94) 0%,
+    rgba(242, 245, 251, 0.72) 65%,
+    transparent 100%
+  );
+  --vignette-bg: radial-gradient(
+    ellipse at 54% 46%,
+    transparent 48%,
+    rgba(213, 222, 238, 0.42) 84%,
+    rgba(192, 204, 225, 0.68) 100%
+  );
+  --header-scrim: linear-gradient(
+    to bottom,
+    rgba(242, 245, 251, 0.92) 0%,
+    rgba(242, 245, 251, 0.62) 60%,
+    transparent 100%
+  );
+}
+
+[data-theme="dark"] {
+  --bg-void: #05070f;
+  --bg-elevated: #0b1020;
+  --surface-glass: rgba(7, 11, 23, 0.86);
+  --surface-glass-top: rgba(255, 255, 255, 0.06);
+  --surface-glass-border: rgba(238, 240, 245, 0.13);
+  --surface-glass-shadow: rgba(2, 4, 10, 0.62);
+  --surface-card-inner: rgba(5, 7, 15, 0.6);
+  --surface-pill: rgba(9, 13, 27, 0.78);
+  --surface-tag: rgba(255, 255, 255, 0.05);
+  --text-main: #eef0f5;
+  --text-muted: #9aa5ba;
+  --accent-amber: #f5a54a;
+  --accent-amber-ink: #f5a54a;
+  --accent-blue: #78adff;
+  --status-green: #4ade80;
+  --text-error: #fca5a5;
+  --input-bg: rgba(5, 7, 15, 0.72);
+  --input-border: rgba(238, 240, 245, 0.16);
+  --scrim-hero: linear-gradient(
+    to right,
+    rgba(5, 7, 15, 0.92) 0%,
+    rgba(5, 7, 15, 0.68) 65%,
+    transparent 100%
+  );
+  --vignette-bg: radial-gradient(
+    ellipse at 54% 46%,
+    transparent 38%,
+    rgba(5, 7, 15, 0.52) 78%,
+    rgba(3, 4, 9, 0.88) 100%
+  );
+  --header-scrim: linear-gradient(
+    to bottom,
+    rgba(5, 7, 15, 0.92) 0%,
+    rgba(5, 7, 15, 0.6) 60%,
+    transparent 100%
+  );
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-void);
+  --color-foreground: var(--text-main);
+  --color-amber: var(--accent-amber);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-signature: var(--font-signature), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  scroll-behavior: auto;
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.65rem 1.1rem;
+  border-radius: 9999px;
+  background: #f5a54a;
+  color: #05070f;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Global accessible focus ring */
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #f5a54a;
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility per WCAG / Modern Web Guidance */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Glassmorphism panels with inner refraction and solid fallback */
+.desk-glass {
+  background: linear-gradient(145deg, var(--surface-glass-top), transparent), var(--surface-glass);
+  border: 1px solid var(--surface-glass-border);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 55px var(--surface-glass-shadow);
+  transition:
+    background 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .desk-glass {
+    background: var(--bg-elevated);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Fixed atmospheric film grain overlay (never on scrolling containers) */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+/* Adaptive light/dark vignette */
+.night-vignette {
+  background: var(--vignette-bg);
+  transition: background 0.5s ease;
+}
+
+/* Open 3D book warm paper texture */
+.book-paper {
+  background-color: #f4ecdc;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 252, 245, 0.8), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(212, 191, 156, 0.35), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 68, 42, 0.025) 0px,
+      rgba(92, 68, 42, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  color: #1f1916;
+}
+
+/* Animated workflow diagram path */
+.flow-dash {
+  stroke-dasharray: 6 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow-dash {
+    animation: flowDash 1.6s linear infinite;
+  }
+
+  .lamp-pulse {
+    animation: lampWarmth 4.8s ease-in-out infinite;
+  }
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lampWarmth {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+/* Form validation after user interaction */
+.portfolio-input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-main);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.35s ease;
+}
+
+.portfolio-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.78;
+}
+
+.portfolio-input:hover {
+  border-color: rgba(245, 165, 74, 0.55);
+}
+
+.portfolio-input:focus {
+  border-color: #f5a54a;
+  box-shadow: 0 0 0 3px rgba(245, 165, 74, 0.18);
+  outline: none;
+}
+
+:is(.portfolio-input:user-invalid, .portfolio-input.user-invalid-fallback) {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.09);
+}
+
+:is(.portfolio-input:user-valid, .portfolio-input.user-valid-fallback) {
+  border-color: rgba(16, 185, 129, 0.65);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 134, 158, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 165, 74, 0.75);
+}
+
+/* Desktop custom cursor support when fine pointer & motion ok */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
 }
