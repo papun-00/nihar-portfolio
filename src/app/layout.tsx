@@ -2,12 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 import { SITE_META } from "@/data/profile";
+import { getSiteUrl } from "@/lib/siteUrl";
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://nihar.dev");
+const SITE_URL = getSiteUrl();
 
 const inter = Inter({
   variable: "--font-inter",

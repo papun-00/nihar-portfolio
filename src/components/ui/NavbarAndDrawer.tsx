@@ -101,9 +101,9 @@ export default function NavbarAndDrawer({
         style={{ background: "var(--header-scrim)" }}
         className="fixed top-0 inset-x-0 z-[60] h-16 md:h-[72px] transition-colors duration-500"
       >
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
           {/* Left: Handwritten Signature Logo + Tour Pill */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <a
               href="#home"
               onClick={(e) => {
@@ -111,10 +111,10 @@ export default function NavbarAndDrawer({
                 onNavigate("home");
               }}
               aria-label="Nihar Ranjan Mohapatra Home"
-              className="group relative flex items-center py-1 pr-2 text-[var(--text-main)] transition-colors hover:text-[var(--accent-amber-ink)]"
+              className="group relative flex items-center py-1 pr-1 sm:pr-2 text-[var(--text-main)] transition-colors hover:text-[var(--accent-amber-ink)]"
             >
               <span
-                className="text-4xl sm:text-[42px] leading-none tracking-wide"
+                className="text-3xl sm:text-[42px] leading-none tracking-wide"
                 style={{ fontFamily: "var(--font-signature)" }}
               >
                 Nihar
@@ -125,7 +125,7 @@ export default function NavbarAndDrawer({
               type="button"
               onClick={onToggleTour}
               aria-pressed={isTouring}
-              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] motion-reduce:transition-none ${
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors active:scale-[0.98] motion-reduce:transition-none ${
                 isTouring
                   ? "bg-[var(--text-main)] text-[var(--bg-void)] shadow-md"
                   : "bg-[#f5a54a] text-[#05070f] shadow-[0_0_22px_rgba(245,165,74,0.35)] hover:bg-[#ffba69]"
@@ -152,7 +152,7 @@ export default function NavbarAndDrawer({
           </div>
 
           {/* Right: Achievements + Résumé link + Menu Trigger + Hanging Lamp Pull-Cord */}
-          <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-3">
+          <nav aria-label="Primary" className="flex items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={onOpenAchievements}
@@ -176,10 +176,11 @@ export default function NavbarAndDrawer({
                 e.preventDefault();
                 onNavigate("resume");
               }}
-              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--surface-glass-border)] bg-[var(--surface-pill)] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[var(--text-main)] backdrop-blur-md transition-colors hover:border-[#f5a54a]/60 hover:text-[var(--accent-amber-ink)]"
+              aria-label="Résumé"
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--surface-glass-border)] bg-[var(--surface-pill)] px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[var(--text-main)] backdrop-blur-md transition-colors hover:border-[#f5a54a]/60 hover:text-[var(--accent-amber-ink)]"
             >
               <FileText size={15} weight="duotone" aria-hidden="true" />
-              <span>Résumé</span>
+              <span className="hidden min-[430px]:inline">Résumé</span>
             </a>
 
             <button
@@ -188,7 +189,7 @@ export default function NavbarAndDrawer({
               aria-expanded={menuOpen}
               aria-controls="lights-off-menu"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-mono backdrop-blur-md transition-colors ${
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1.5 text-xs font-mono backdrop-blur-md transition-colors ${
                 menuOpen
                   ? "border-[#f5a54a]/70 bg-[#f5a54a]/20 text-[var(--accent-amber-ink)]"
                   : "border-[var(--surface-glass-border)] bg-[var(--surface-pill)] text-[var(--text-main)] hover:border-[#f5a54a]/60 hover:text-[var(--accent-amber-ink)]"
@@ -209,7 +210,7 @@ export default function NavbarAndDrawer({
                 onClick={handlePullCord}
                 aria-pressed={lightsOff}
                 aria-label={lightsOff ? "Lights on" : "Lights off"}
-                className={`group relative flex min-h-[34px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-mono backdrop-blur-md transition-colors ${
+                className={`group relative flex min-h-[34px] items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-mono backdrop-blur-md transition-colors ${
                   lightsOff
                     ? "border-[#f5a54a]/70 bg-[#f5a54a] text-[#05070f] font-semibold shadow-[0_0_20px_rgba(245,165,74,0.4)] hover:bg-[#ffba69]"
                     : "border-[var(--surface-glass-border)] bg-[var(--surface-pill)] text-[var(--text-main)] shadow-sm hover:border-[#f5a54a]/60"
