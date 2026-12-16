@@ -73,4 +73,41 @@ describe("ContactSection validation and submission", () => {
       expect.objectContaining({ method: "POST" })
     );
   });
+
+  it("displays server error and network error states cleanly", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce({
+      ok: false,
+      status: 429,
+      json: async () => ({ error: "Too many messages sent." }),
+    } as Response);
+
+    render(
+      <ContactSection
+        lowEndMode={true}
+        reducedMotion={true}
+        onToggleLowEnd={vi.fn()}
+        onInspectGlobe={vi.fn()}
+      />
+    );
+
+    fireEvent.change(screen.getByLabelText(/Name/i), { target: { value: "Ada Lovelace" } });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { value: "ada@analytical.dev" },
+    });
+    fireEvent.change(screen.getByLabelText(/Message/i), {
+      target: { value: "Testing error recovery on server failure." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Send message/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/Too many messages sent\./i);
+    });
+
+    vi.spyOn(globalThis, "fetch").mockRejectedValueOnce(new Error("offline"));
+    fireEvent.click(screen.getByRole("button", { name: /Send message/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/Network error/i);
+    });
+  });
 });
