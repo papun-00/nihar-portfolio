@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PaperPlaneTilt, Robot, X } from "@phosphor-icons/react";
-import { SITE_META } from "@/data/profile";
 import { buildPortfolioReply } from "@/lib/assistant";
 
 interface ChatMessage {
