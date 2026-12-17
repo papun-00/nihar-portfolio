@@ -86,7 +86,11 @@ GitHub: https://github.com/papun-00/nihar-portfolio
 
 ---
 
-## Photos & Videos to Upload (`docs/media/`)
+## Photos, Carousel PDF & Videos to Upload (`docs/media/`)
+
+### Swipeable 10-Slide LinkedIn Carousel PDF (Recommended for Multi-Screen Posts)
+
+- `docs/media/nihar-portfolio-linkedin-carousel.pdf` (3.8 MB, 10 formatted slides covering every 3D prop, CLI terminal, `0802` padlock, Skills Book, Retro Arcade, Daylight Qubit, Contact Globe, and Mobile view) — upload via **Add a document** in LinkedIn's post composer so followers can swipe cleanly through all 10 screens!
 
 ### Videos (MP4 Ready for Native LinkedIn Upload)
 
