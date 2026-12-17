@@ -7,7 +7,7 @@
 - **Local Preview (Same Computer):** [`http://localhost:3200`](http://localhost:3200) (runs on `0.0.0.0:3200` via `npm run dev` or `npm run start:local`; on a phone over Wi-Fi use your computer's LAN IP such as `http://10.59.203.179:3200` with macOS Firewall allowing `node`, or open the HTTPS GitHub Pages link above on any network)
 - **Optional Vercel Production Deployment:** Follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` belong to unrelated owners.
 - **Walkthrough Demo Videos (LinkedIn-ready MP4):** [Desktop Demo (`nihar-portfolio-demo.mp4`)](docs/media/nihar-portfolio-demo.mp4) · [Mobile Demo (`nihar-portfolio-mobile-demo.mp4`)](docs/media/nihar-portfolio-mobile-demo.mp4)
-- **LinkedIn Post Pack (Captions, Project Data & Carousel Guide):** [docs/LINKEDIN_POST.md](docs/LINKEDIN_POST.md)
+- **LinkedIn Carousel PDF & Post Pack:** [10-Slide Swipeable PDF (`nihar-portfolio-linkedin-carousel.pdf`)](docs/media/nihar-portfolio-linkedin-carousel.pdf) · [Captions & Upload Guide (`docs/LINKEDIN_POST.md`)](docs/LINKEDIN_POST.md)
 
 ---
 
