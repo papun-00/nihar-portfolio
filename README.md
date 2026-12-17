@@ -6,7 +6,8 @@
 - **GitHub Repository:** [github.com/papun-00/nihar-portfolio](https://github.com/papun-00/nihar-portfolio)
 - **Local Preview (Same Computer):** [`http://localhost:3200`](http://localhost:3200) (runs on `0.0.0.0:3200` via `npm run dev` or `npm run start:local`; on a phone over Wi-Fi use your computer's LAN IP such as `http://10.59.203.179:3200` with macOS Firewall allowing `node`, or open the HTTPS GitHub Pages link above on any network)
 - **Optional Vercel Production Deployment:** Follow the [Vercel Deployment](#deployment-vercel) steps below — use a unique project slug such as `nihar-ranjan-portfolio` since `nihar-portfolio.vercel.app` and `nihar.dev` belong to unrelated owners.
-- **Walkthrough Demo Video (LinkedIn-ready):** [docs/media/nihar-portfolio-demo.webm](docs/media/nihar-portfolio-demo.webm)
+- **Walkthrough Demo Videos (LinkedIn-ready MP4):** [Desktop Demo (`nihar-portfolio-demo.mp4`)](docs/media/nihar-portfolio-demo.mp4) · [Mobile Demo (`nihar-portfolio-mobile-demo.mp4`)](docs/media/nihar-portfolio-mobile-demo.mp4)
+- **LinkedIn Post Pack (Captions, Project Data & Carousel Guide):** [docs/LINKEDIN_POST.md](docs/LINKEDIN_POST.md)
 
 ---
 
@@ -49,6 +50,14 @@ Visitors can explore 9 guided camera chapters, interact directly with 3D desk pr
 | Interactive Desk Companion                                          | Contact & Hologram Globe                                           | Mobile Responsive View                                   |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
 | ![Interactive Desk Companion](docs/media/04-ai-robot-assistant.png) | ![Contact and Hologram Globe](docs/media/05-contact-and-globe.png) | ![Mobile Responsive View](docs/media/06-mobile-view.png) |
+
+| 4-Digit Security Padlock (`0802`)                                   | Skills Book Spread                                   | Retro Arcade Mini-Game                                    |
+| ------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| ![4-Digit Padlock Puzzle](docs/media/07-padlock-security-vault.png) | ![Skills Book Spread](docs/media/08-skills-book.png) | ![Retro Arcade Game](docs/media/09-retro-arcade-game.png) |
+
+| Daylight Theme & 3D Bloch Sphere Qubit                                 |
+| ---------------------------------------------------------------------- |
+| ![Bloch Sphere Qubit Daylight](docs/media/10-bloch-qubit-daylight.png) |
 
 ---
 
